@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Central de ofertas do Mercado Livre">
+  <title>Ofertaria | Central de ofertas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen is-visible" id="loading-screen" role="status" aria-live="polite" aria-label="Carregando Ofertaria">
+    <div class="loading-panel">
+      <div class="loading-brand"><span class="brand-mark">O</span><span>ofertaria</span></div>
+      <div class="loading-orbit" aria-hidden="true"><span></span><i></i></div>
+      <div class="loading-copy">
+        <span class="section-kicker">WORKSPACE EM PREPARAÇÃO</span>
+        <h1 id="loading-title">Abrindo sua central de ofertas</h1>
+        <p id="loading-message">Reunindo os dados mais recentes para você.</p>
+      </div>
+      <div class="loading-progress" aria-hidden="true"><span id="loading-progress-bar"></span></div>
+      <div class="loading-steps" aria-hidden="true">
+        <span class="loading-step active" data-loading-step="1">Workspace</span>
+        <span class="loading-step" data-loading-step="2">Conexões</span>
+        <span class="loading-step" data-loading-step="3">Pronto</span>
+      </div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Ofertaria início"><span class="brand-mark">O</span><span>ofertaria</span></a>
+      <div class="workspace-label">Seu workspace</div>
+      <nav class="nav-list" aria-label="Navegação principal">
+        <a class="nav-item active" href="#nova-oferta"><span class="nav-icon">＋</span>Nova oferta</a>
+        <a class="nav-item" href="#historico"><span class="nav-icon">◷</span>Histórico</a>
+        <a class="nav-item" href="#telegram"><span class="nav-icon">↗</span>Telegram</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="security-note"><span>●</span><div><strong>Ambiente seguro</strong><small>Dados protegidos por usuário</small></div></div>
+        <button class="profile"><span class="avatar">R</span><span><strong>Robson</strong><small>Plano pessoal</small></span><span class="dots">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar"><div><span class="eyebrow">QUARTA-FEIRA, 03 SET 2026</span><h1>Bom dia, Robson.</h1></div><div class="top-actions"><span class="live-dot"><i></i> Sistema online</span><button class="icon-button" aria-label="Notificações">♢<b>2</b></button></div></header>
+
+      <section class="overview" aria-label="Resumo">
+        <div class="stat-card accent"><span class="stat-label">Ofertas geradas</span><strong>28</strong><span class="stat-change">↑ 12% nesta semana</span><div class="sparkline">▁▂▃▂▅▆▅▇</div></div>
+        <div class="stat-card"><span class="stat-label">Enviadas no Telegram</span><strong>17</strong><span class="stat-change neutral">8 aguardando aprovação</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="stat-card"><span class="stat-label">Maior redução encontrada</span><strong>42<span>%</span></strong><span class="stat-change coral">Kit organizador · R$ 69,90</span><div class="ring">42%</div></div>
+      </section>
+
+      <section class="work-grid" id="nova-oferta">
+        <div class="panel generator-panel">
+          <div class="panel-heading"><div><span class="section-kicker">GERADOR</span><h2>Encontre uma oferta</h2><p>Cole um link do Mercado Livre para começar.</p></div><span class="step-badge">01 <small>/ 03</small></span></div>
+          <form id="offer-form">
+            <label for="product-url">Link do produto</label>
+            <div class="url-input"><span>↗</span><input id="product-url" type="url" placeholder="https://meli.la/..." required><button type="submit" id="generate-button">Gerar prévia <span>→</span></button></div>
+            <p class="form-hint"><span>◇</span> Aceitamos links curtos e completos do Mercado Livre.</p>
+          </form>
+          <div class="trust-row"><span>✓</span><strong>Validação automática</strong><small>Produto individual · estoque · preço</small></div>
+        </div>
+        <div class="panel affiliate-panel">
+          <div class="panel-heading compact"><div><span class="section-kicker">CONFIGURAÇÃO</span><h2>Seu afiliado</h2></div><span class="lock">⌑</span></div>
+          <p>O código fica protegido e é aplicado somente no servidor.</p>
+          <div class="affiliate-field"><span>●</span><input value="ROBSON••••••" aria-label="Código de afiliado mascarado" readonly><button type="button" id="edit-affiliate">Editar</button></div>
+          <div class="affiliate-status"><span>✓</span> Código ativo <small>Atualizado hoje</small></div>
+        </div>
+      </section>
+
+      <section class="preview-layout" id="preview-section" hidden>
+        <div class="panel preview-panel"><div class="panel-heading compact"><div><span class="section-kicker">PRÉVIA DA OFERTA</span><h2>Pronta para revisar</h2></div><span class="status-pill review">Aguardando aprovação</span></div><div class="product-preview"><img id="product-image" src="https://http2.mlstatic.com/D_NQ_NP_2X_621688-MLB54887636722_042023-F.webp" alt="Imagem demonstrativa do produto"><div class="product-copy"><span class="marketplace-tag">MERCADO LIVRE · PRODUTO VALIDADO</span><h3 id="product-title">Kit organizador multiuso</h3><div class="price-line"><span class="old-price">De R$ 119,90</span><strong id="product-price">R$ 69,90</strong><span class="discount">-42%</span></div><div class="availability"><span></span> Em estoque <small>capturado agora</small></div></div></div><div class="publication-copy"><div class="copy-header"><span>Texto da publicação</span><button type="button" id="copy-button">⧉ Copiar</button></div><pre id="publication-text">🛍️ Kit organizador multiuso
+De R$ 119,90
+💥 Por R$ 69,90
+📉 Redução de 42% no histórico
+🛒 Compre aqui 👉 link afiliado aplicado
+⚠️ Promoção sujeita à alteração de preço e estoque do site
+#publi #MercadoLivre</pre></div><div class="approval-actions"><button class="secondary-button" id="discard-button">Descartar</button><button class="primary-button" id="approve-button">✓ Aprovar para Telegram</button></div></div>
+        <div class="panel telegram-card" id="telegram"><div class="telegram-orbit">↗</div><span class="section-kicker">PRÓXIMO PASSO</span><h2>Enviar para o Telegram</h2><p>A oferta só será enviada depois da sua aprovação.</p><div class="channel-row"><span class="telegram-icon">➤</span><span><strong>Ofertas do Robson</strong><small>@ofertas_robson</small></span><span class="connected">Conectado</span></div><div class="telegram-message" id="telegram-message">Aguardando sua aprovação</div></div>
+      </section>
+
+      <section class="history-section" id="historico"><div class="section-header"><div><span class="section-kicker">ATIVIDADE RECENTE</span><h2>Histórico de ofertas</h2></div><button class="text-button">Ver tudo <span>→</span></button></div><div class="history-table"><div class="history-head"><span>Oferta</span><span>Preço atual</span><span>Redução</span><span>Status</span><span>Data</span></div><div class="history-row"><div class="offer-name"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_621688-MLB54887636722_042023-F.webp" alt=""><span><strong>Kit organizador multiuso</strong><small>MLB · MLB123456</small></span></div><strong>R$ 69,90</strong><span class="reduction">-42%</span><span class="table-status sent">● Enviada</span><span class="date">Hoje, 10:42</span></div><div class="history-row"><div class="offer-name"><div class="product-placeholder">⌂</div><span><strong>Fone Bluetooth sem fio</strong><small>MLB · MLB854210</small></span></div><strong>R$ 89,90</strong><span class="reduction">-18%</span><span class="table-status pending">● Pendente</span><span class="date">Ontem, 18:20</span></div><div class="history-row"><div class="offer-name"><div class="product-placeholder orange">✦</div><span><strong>Jogo de panelas 10 peças</strong><small>MLB · MLB992031</small></span></div><strong>R$ 249,00</strong><span class="reduction none">Sem redução</span><span class="table-status draft">● Rascunho</span><span class="date">Ontem, 14:05</span></div></div></section>
+      <footer><span>Ofertaria · Dados atualizados em tempo real</span><span><i></i> Conexão protegida</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: kopi-bot
+    env: python
+    buildCommand: "npm install && npm run build && pip install -r requirements.txt"
+    startCommand: "gunicorn 'run_local:build_app()' --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: BOT_DATABASE
+        value: /data/bot_ofertas.sqlite3
+      - key: BOT_CPF_ENCRYPTION_KEY
+        generateValue: true
+      - key: BOT_CPF_HASH_KEY
+        generateValue: true
+      - key: BOT_SECURE_COOKIES
+        value: "1"
+    disk:
+      name: kopi-data
+      mountPath: /data
+      sizeGB: 1

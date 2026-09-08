@@ -1,0 +1,48 @@
+- main [ref=e3]:
+  - region "Sobre o Kopi" [ref=e4]:
+    - generic [ref=e5]:
+      - link "Kopi início" [ref=e6] [cursor=pointer]:
+        - /url: "#login"
+        - generic [ref=e7]: K
+        - generic [ref=e8]: opi
+      - generic [ref=e9]:
+        - generic [ref=e10]: COPIE. COMPARTILHE. CRESÇA.
+        - heading "Suas ofertas prontas para chegar mais longe." [level=1] [ref=e11]
+  - region "Entrar no Kopi" [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Kopi
+      - generic [ref=e15]: BEM-VINDA DE VOLTA
+      - heading "Entre na sua conta" [level=2] [ref=e16]
+      - paragraph [ref=e17]: Acesse seu workspace e continue preparando suas ofertas.
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - textbox "E-mail" [ref=e20]:
+            - /placeholder: " "
+          - generic: E-mail
+        - generic [ref=e21]:
+          - textbox "Senha Mostrar senha" [ref=e22]:
+            - /placeholder: " "
+          - generic: Senha
+          - button "Mostrar senha" [ref=e23] [cursor=pointer]: Mostrar
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - checkbox "Lembrar de mim" [ref=e26]
+            - generic [ref=e27]: Lembrar de mim
+          - link "Esqueci minha senha" [ref=e28] [cursor=pointer]:
+            - /url: "#recuperar"
+        - button "Entrar no Kopi →" [ref=e29] [cursor=pointer]
+      - generic [ref=e30]: ou continue com
+      - button "G Entrar com Google" [ref=e32] [cursor=pointer]:
+        - generic [ref=e33]: G
+        - text: Entrar com Google
+      - paragraph [ref=e34]:
+        - text: Ao entrar, você concorda com os
+        - link "Termos de uso" [ref=e35] [cursor=pointer]:
+          - /url: "#termos"
+        - text: e a
+        - link "Política de privacidade" [ref=e36] [cursor=pointer]:
+          - /url: "#privacidade"
+        - text: .
+    - generic [ref=e37]:
+      - generic [ref=e38]: © 2026 Kopi
+      - generic [ref=e39]: Ajuda e suporte

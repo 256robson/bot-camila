@@ -1,0 +1,59 @@
+from datetime import datetime, timezone
+from dataclasses import dataclass
+from typing import Callable
+
+from .contracts import AffiliateApplier, Extractor, OfferStorage, Publisher, Resolver
+from .models import GeneratedPublication, OfferStatus, PriceComparison, Product
+
+
+class OfferProcessingError(ValueError):
+    def __init__(self, status: OfferStatus, message: str):
+        super().__init__(message)
+        self.status = status
+
+
+@dataclass(frozen=True)
+class ProcessedOffer:
+    product: Product
+    publication: GeneratedPublication
+    price_comparison: PriceComparison
+
+
+class OfferService:
+    def __init__(
+        self,
+        resolver: Resolver,
+        fetch_html: Callable[[str], str],
+        extractor: Extractor,
+        affiliate: AffiliateApplier,
+        storage: OfferStorage,
+        publisher: Publisher,
+    ):
+        self.resolver = resolver
+        self.fetch_html = fetch_html
+        self.extractor = extractor
+        self.affiliate = affiliate
+        self.storage = storage
+        self.publisher = publisher
+
+    def process(self, input_url: str, user_id: str) -> ProcessedOffer:
+        final_url = self.resolver.resolve(input_url)
+        product = self.extractor.extract(final_url, self.fetch_html(final_url))
+        affiliate_url = self.affiliate.apply(final_url)
+        product = Product(**{**product.__dict__, "affiliate_url": affiliate_url})
+        previous = self.storage.latest_capture(product.product_id, user_id)
+        comparison = PriceComparison(
+            previous_price=previous[0] if previous else None,
+            reduction_percent=(round((previous[0] - product.current_price) / previous[0] * 100, 2)
+                               if previous and previous[0] > product.current_price else None),
+            previous_captured_at=previous[1] if previous else None,
+        )
+        if not product.available:
+            self.storage.record_status(product, user_id, OfferStatus.OUT_OF_STOCK.value)
+            raise OfferProcessingError(OfferStatus.OUT_OF_STOCK, "O produto está sem estoque.")
+        if not product.image_url:
+            raise OfferProcessingError(OfferStatus.MISSING_IMAGE, "O produto não possui imagem principal.")
+        captured_at = datetime.now(timezone.utc)
+        saved = self.storage.save_product_capture(product, user_id, captured_at)
+        publication = self.publisher.publish(product, comparison)
+        return ProcessedOffer(product=product, publication=publication, price_comparison=comparison)

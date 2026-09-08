@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-04T00:00:00.000Z",
+  "title": "Design System: Ofertaria",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta grafite",
+        "canonical": "#172426",
+        "tonalRamp": ["#172426", "#263638", "#3a4a4b", "#536263", "#6d7b7b", "#8c9898", "#b7c0bf", "#e7eceb"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Cinza informativo",
+        "canonical": "#728080",
+        "tonalRamp": ["#273333", "#3d4b4b", "#536161", "#728080", "#8e9999", "#abb4b3", "#cbd2d0", "#edf0ef"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Linha clara",
+        "canonical": "#e2e9e7",
+        "tonalRamp": ["#202b2b", "#394646", "#556161", "#778281", "#9aa3a1", "#bbc3c1", "#d2dad8", "#e2e9e7"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel frio",
+        "canonical": "#f6f8f6",
+        "tonalRamp": ["#24302f", "#455150", "#66706f", "#89918f", "#aeb6b3", "#ccd2cf", "#e1e6e3", "#f6f8f6"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco de superficie",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#242b2b", "#454c4c", "#666d6d", "#898f8f", "#aeb3b3", "#ccd0d0", "#e1e4e4", "#ffffff"]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Teal de operacao",
+        "canonical": "#087c73",
+        "tonalRamp": ["#073d39", "#07534e", "#07665f", "#087c73", "#2f9a90", "#67b9ae", "#a1d7cd", "#e0f3ef"]
+      },
+      "teal-dark": {
+        "role": "primary",
+        "displayName": "Teal profundo",
+        "canonical": "#075e59",
+        "tonalRamp": ["#052e2c", "#06413d", "#07504b", "#075e59", "#2f817a", "#65a59e", "#9bc8c1", "#dceeea"]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Mint de confirmacao",
+        "canonical": "#dff3ec",
+        "tonalRamp": ["#183c35", "#315e54", "#4d7d70", "#709d8e", "#93b9aa", "#b3d0c3", "#cbe5db", "#dff3ec"]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral de destaque",
+        "canonical": "#ef725e",
+        "tonalRamp": ["#5a2118", "#7c3025", "#a34233", "#c45644", "#ef725e", "#f39482", "#f8b7aa", "#fde3de"]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Dourado de oportunidade",
+        "canonical": "#f4b747",
+        "tonalRamp": ["#53370c", "#765014", "#a06d1b", "#c88c29", "#f4b747", "#f7c96f", "#f9dda0", "#fff2d5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Space Grotesk Display", "purpose": "Saudacao e entradas de alto nivel." },
+      "headline": { "displayName": "Space Grotesk Headline", "purpose": "Cabecalhos de paineis e secoes." },
+      "body": { "displayName": "DM Sans Body", "purpose": "Leitura operacional e instrucoes." },
+      "label": { "displayName": "DM Sans Labels", "purpose": "Contexto de secao em caixa alta." }
+    },
+    "shadows": [
+      { "name": "ambient-panel", "value": "0 14px 38px #17332d0b", "purpose": "Separar paineis claros do canvas sem elevar demais a interface." }
+    ],
+    "motion": [
+      { "name": "smooth-state", "value": "0.2s ease", "purpose": "Transicoes curtas para hover, foco e estados de controles." },
+      { "name": "preview-reveal", "value": "smooth scroll", "purpose": "Conduzir o operador ate a previa depois da validacao." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "max-width: 760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acao principal teal para gerar ou aprovar uma oferta.",
+      "html": "<button class=\"ds-btn-primary\">Gerar previa <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h9M8 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#087c73;color:#fff;border:0;border-radius:9px;padding:13px 18px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}.ds-btn-primary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}.ds-btn-primary:hover{background:#075e59;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:3px solid #f4b747;outline-offset:2px}.ds-btn-primary:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acao secundaria para descartar ou sair do fluxo.",
+      "html": "<button class=\"ds-btn-secondary\">Descartar</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#087c73;border:1px solid #e2e9e7;border-radius:9px;padding:12px 18px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;transition:border-color .2s ease,background .2s ease}.ds-btn-secondary:hover{background:#f6f8f6;border-color:#087c73}.ds-btn-secondary:focus-visible{outline:3px solid #f4b747;outline-offset:2px}"
+    },
+    {
+      "name": "Product URL Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de entrada para links curtos ou completos.",
+      "html": "<label class=\"ds-field\"><span>Link do produto</span><input class=\"ds-input\" placeholder=\"https://meli.la/...\" type=\"url\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;color:#172426;font:600 14px 'DM Sans',sans-serif}.ds-input{height:48px;width:100%;background:#fff;color:#172426;border:1px solid #e2e9e7;border-radius:9px;padding:0 14px;font:400 14px 'DM Sans',sans-serif;transition:border-color .2s ease,box-shadow .2s ease}.ds-input::placeholder{color:#728080}.ds-input:hover{border-color:#a9bfba}.ds-input:focus{border-color:#087c73;box-shadow:0 0 0 3px #dff3ec;outline:0}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Navegacao persistente do workspace e seus canais.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\"><span aria-hidden=\"true\">+</span>Nova oferta</a><a class=\"ds-nav-link\" href=\"#\"><span aria-hidden=\"true\">o</span>Historico</a></nav>",
+      "css": ".ds-nav{display:grid;gap:6px;background:#075e59;padding:12px}.ds-nav-link{display:flex;align-items:center;gap:13px;border-radius:9px;padding:12px;color:#acd0c6;text-decoration:none;font:600 14px 'DM Sans',sans-serif;transition:background .2s ease,color .2s ease}.ds-nav-link span{width:19px;text-align:center;font-size:20px;font-weight:400}.ds-nav-link:hover,.ds-nav-link-active{background:#ffffff14;color:#fff}.ds-nav-link:focus-visible{outline:3px solid #f4b747;outline-offset:2px}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Estado curto para revisao, conexao e disponibilidade.",
+      "html": "<span class=\"ds-chip\"><i></i>Aguardando aprovacao</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:7px;background:#dff3ec;color:#087c73;border-radius:999px;padding:7px 10px;font:700 11px 'DM Sans',sans-serif}.ds-chip i{width:6px;height:6px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Offer Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Superficie branca para gerador, previa e configuracao.",
+      "html": "<section class=\"ds-panel\"><span class=\"ds-kicker\">GERADOR</span><h2>Encontre uma oferta</h2><p>Cole um link do marketplace para comecar.</p></section>",
+      "css": ".ds-panel{background:#fff;color:#172426;border-radius:12px;padding:24px;box-shadow:0 14px 38px #17332d0b}.ds-kicker{display:block;color:#087c73;font:700 10px/1.2 'DM Sans',sans-serif;letter-spacing:1.5px}.ds-panel h2{margin:8px 0 6px;font:700 22px/1.2 'Space Grotesk',sans-serif}.ds-panel p{margin:0;color:#728080;font:400 14px/1.5 'DM Sans',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Central de achados confiaveis",
+    "overview": "Ofertaria e uma interface de operacao para transformar informacao de marketplace em divulgacao pronta. A linguagem combina a confianca de um centro de controle com a energia de uma boa descoberta: teal profundo organiza o ambiente, mint sinaliza seguranca e sucesso, enquanto coral e dourado marcam atencao e oportunidade comercial.\n\nA composicao e densa o bastante para uso recorrente, mas mantem cada decisao visivel. A barra lateral fixa cria orientacao constante; paineis claros separam tarefas; titulos em Space Grotesk dao personalidade e o corpo em DM Sans preserva leitura rapida.",
+    "keyCharacteristics": ["Operacional e escaneavel", "Confianca expressa por teal, mint e estados explicitos", "Energia comercial reservada para reducoes e acoes", "Cantos suaves, superficies limpas e hierarquia firme"],
+    "rules": [
+      { "name": "The Signal Scarcity Rule", "body": "Coral e dourado devem marcar oportunidade ou identidade; teal e mint carregam a maior parte dos estados funcionais.", "section": "colors" },
+      { "name": "The Fast Scan Rule", "body": "Titulos identificam a tarefa; labels contextualizam; metadados nunca competem com preco, reducao ou acao.", "section": "typography" },
+      { "name": "The Quiet Surface Rule", "body": "A superficie repousa limpa; profundidade deve explicar agrupamento ou estado, nunca decorar.", "section": "elevation" }
+    ],
+    "dos": ["Do priorizar preco, reducao, disponibilidade e proxima acao em cada bloco de oferta.", "Do usar mint para confirmacoes e estados de seguranca que o operador precisa reconhecer rapidamente.", "Do manter labels curtos, em caixa alta e com tracking amplo para orientar a varredura.", "Do preservar o contraste entre shell teal, canvas papel e superficies brancas."],
+    "donts": ["Don't tratar paginas de colecao como se fossem anuncios individuais.", "Don't usar coral ou dourado como preenchimento dominante de telas operacionais.", "Don't esconder a necessidade de aprovacao humana antes do envio ao Telegram.", "Don't fabricar metricas, depoimentos ou provas de conversao."]
+  }
+}

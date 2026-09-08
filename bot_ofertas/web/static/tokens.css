@@ -1,0 +1,24 @@
+:root {
+  --ink: #172426;
+  --muted: #728080;
+  --line: #e2e9e7;
+  --paper: #f6f8f6;
+  --white: #ffffff;
+  --teal: #f4c400;
+  --teal-dark: #101010;
+  --shell: #0c0c0c;
+  --mint: #fff4bd;
+  --coral: #ef725e;
+  --gold: #f4c400;
+  --shadow: 0 14px 38px rgba(23, 51, 45, 0.08);
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius-sm: 9px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 18px;
+  --space-lg: 30px;
+  --space-xl: 42px;
+}

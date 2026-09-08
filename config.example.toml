@@ -1,0 +1,4 @@
+[mercado_livre]
+# Preencha com seu identificador conforme o programa de afiliados utilizado.
+affiliate_parameter = "seu_parametro"
+affiliate_code = "seu_codigo"
