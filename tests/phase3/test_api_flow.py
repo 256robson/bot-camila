@@ -22,6 +22,15 @@ class FakeOfferService:
         })()
 
 
+class FakeTelegramPublisher:
+    def __init__(self):
+        self.calls = []
+
+    def send(self, publication, user_id, chat_id, approved):
+        self.calls.append((publication.text, user_id, chat_id, approved))
+        return type("TelegramResult", (), {"status": "sent" if approved else "pending_approval"})()
+
+
 class ApiFlowTests(unittest.TestCase):
     def setUp(self):
         self.auth = AuthStore()
@@ -76,6 +85,40 @@ class ApiFlowTests(unittest.TestCase):
         status, payload, _ = self.request("/api/offer", "POST", {"csrf": "invalid", "url": "https://meli.la/teste"})
         self.assertEqual(status, "401 Unauthorized")
         self.assertEqual(payload["error"], "Não autenticado.")
+
+    def test_api_offer_can_queue_telegram_only_after_explicit_approval(self):
+        publisher = FakeTelegramPublisher()
+        self.app = WebApp(self.auth, offer_service=FakeOfferService(), telegram_publisher=publisher)
+
+        status, csrf_payload, _ = self.request("/api/auth/csrf")
+        self.assertEqual(status, "200 OK")
+        status, session, _ = self.request("/api/login", "POST", {
+            "csrf": csrf_payload["csrf"],
+            "email": "flores@example.com",
+            "password": "senha-segura-123",
+        })
+        self.assertEqual(status, "200 OK")
+
+        status, payload, _ = self.request("/api/offer", "POST", {
+            "csrf": session["csrf"],
+            "url": "https://meli.la/1PMC9QE",
+            "approved": "false",
+            "chat_id": "@canal",
+        })
+        self.assertEqual(status, "200 OK")
+        self.assertEqual(payload["telegram"]["status"], "pending_approval")
+        self.assertEqual(publisher.calls, [])
+
+        status, payload, _ = self.request("/api/offer", "POST", {
+            "csrf": session["csrf"],
+            "url": "https://meli.la/1PMC9QE",
+            "approved": "true",
+            "chat_id": "@canal",
+        })
+        self.assertEqual(status, "200 OK")
+        self.assertEqual(payload["telegram"]["status"], "sent")
+        self.assertEqual(publisher.calls[0][2], "@canal")
+        self.assertTrue(publisher.calls[0][3])
 
 
 if __name__ == "__main__":

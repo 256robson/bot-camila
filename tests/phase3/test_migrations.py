@@ -27,18 +27,18 @@ class MigrationTests(unittest.TestCase):
         connection = sqlite3.connect(":memory:")
         connection.execute("CREATE TABLE users (id INTEGER PRIMARY KEY)")
         migrate(connection)
-        profile = (1, "Pessoa Teste", "pessoa@example.com", b"encrypted", b"cpf-hash", "CLIENT", "ACTIVE", "2026-09-04T00:00:00+00:00", "2026-10-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", None)
+        profile = (1, "Pessoa Teste", "pessoa@example.com", b"encrypted", b"cpf-hash", "CLIENT", "ACTIVE", "ACTIVE", "1990-01-01", "2026-09-04T00:00:00+00:00", "2026-10-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", None)
         connection.execute("INSERT INTO users VALUES (1)")
-        connection.execute("INSERT INTO user_profiles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", profile)
+        connection.execute("INSERT INTO user_profiles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", profile)
         with self.assertRaises(sqlite3.IntegrityError):
-            connection.execute("INSERT INTO user_profiles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (2, "Outra Pessoa", "outra@example.com", b"encrypted", b"cpf-hash", "CLIENT", "ACTIVE", "2026-09-04T00:00:00+00:00", "2026-10-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", None))
+            connection.execute("INSERT INTO user_profiles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (2, "Outra Pessoa", "outra@example.com", b"encrypted", b"cpf-hash", "CLIENT", "ACTIVE", "ACTIVE", "1990-01-01", "2026-09-04T00:00:00+00:00", "2026-10-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", None))
 
     def test_foreign_key_rejects_unknown_user(self):
         connection = sqlite3.connect(":memory:")
         connection.execute("CREATE TABLE users (id INTEGER PRIMARY KEY)")
         migrate(connection)
         with self.assertRaises(sqlite3.IntegrityError):
-            connection.execute("INSERT INTO user_profiles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (9, "Pessoa", "pessoa@example.com", b"encrypted", b"hash", "CLIENT", "ACTIVE", "2026-09-04T00:00:00+00:00", "2026-10-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", None))
+            connection.execute("INSERT INTO user_profiles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (9, "Pessoa", "pessoa@example.com", b"encrypted", b"hash", "CLIENT", "ACTIVE", "ACTIVE", "1990-01-01", "2026-09-04T00:00:00+00:00", "2026-10-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", "2026-09-04T00:00:00+00:00", None))
 
 
 if __name__ == "__main__":

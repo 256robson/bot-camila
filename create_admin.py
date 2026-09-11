@@ -21,6 +21,8 @@ def main():
         password,
         input("Acesso desde (AAAA-MM-DD): ").strip(),
         input("Acesso até (AAAA-MM-DD): ").strip(),
+        birth_date=input("Data de nascimento (opcional, AAAA-MM-DD): ").strip() or None,
+        payment_status="ativo",
     )
     print(f"Administrador criado com id {admin_id}.")
 

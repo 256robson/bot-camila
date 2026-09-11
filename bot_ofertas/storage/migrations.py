@@ -1,7 +1,7 @@
 import sqlite3
 
 
-LATEST_SCHEMA_VERSION = 2
+LATEST_SCHEMA_VERSION = 3
 
 
 class MigrationError(RuntimeError):
@@ -29,6 +29,9 @@ def migrate(connection: sqlite3.Connection) -> int:
                     account_type TEXT NOT NULL CHECK (account_type IN ('CLIENT', 'ADMINISTRATOR')),
                     status TEXT NOT NULL DEFAULT 'ACTIVE'
                         CHECK (status IN ('ACTIVE', 'SUSPENDED', 'REVOKED')),
+                    payment_status TEXT NOT NULL DEFAULT 'INACTIVE'
+                        CHECK (payment_status IN ('ACTIVE', 'INACTIVE')),
+                    birth_date TEXT,
                     access_valid_from TEXT NOT NULL,
                     access_valid_until TEXT NOT NULL,
                     created_at TEXT NOT NULL,
@@ -89,6 +92,15 @@ def migrate(connection: sqlite3.Connection) -> int:
                 LEFT JOIN user_profiles ON user_profiles.user_id = users.id
             """)
             connection.execute("PRAGMA user_version = 2")
+        if current_version < 3:
+            cursor = connection.execute("PRAGMA table_info(user_profiles)")
+            cols = [row[1] for row in cursor.fetchall()]
+            if "payment_status" not in cols:
+                connection.execute("ALTER TABLE user_profiles ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'INACTIVE' CHECK (payment_status IN ('ACTIVE', 'INACTIVE'))")
+            if "birth_date" not in cols:
+                connection.execute("ALTER TABLE user_profiles ADD COLUMN birth_date TEXT")
+            connection.execute("UPDATE user_profiles SET payment_status = 'ACTIVE' WHERE account_type = 'ADMINISTRATOR'")
+            connection.execute("PRAGMA user_version = 3")
         connection.commit()
     except Exception as error:
         connection.rollback()

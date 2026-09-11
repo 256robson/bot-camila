@@ -28,6 +28,7 @@ class OfferService:
         affiliate: AffiliateApplier,
         storage: OfferStorage,
         publisher: Publisher,
+        payment_checker: Callable[[str], bool] | None = None,
     ):
         self.resolver = resolver
         self.fetch_html = fetch_html
@@ -35,8 +36,11 @@ class OfferService:
         self.affiliate = affiliate
         self.storage = storage
         self.publisher = publisher
+        self.payment_checker = payment_checker
 
     def process(self, input_url: str, user_id: str) -> ProcessedOffer:
+        if self.payment_checker and not self.payment_checker(user_id):
+            raise OfferProcessingError(OfferStatus.INVALID, "Status de pagamento inativo. Apenas usuários ativos podem gerar links.")
         final_url = self.resolver.resolve(input_url)
         product = self.extractor.extract(final_url, self.fetch_html(final_url))
         affiliate_url = self.affiliate.apply(final_url)

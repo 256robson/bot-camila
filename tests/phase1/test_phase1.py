@@ -60,6 +60,24 @@ class Phase1Tests(unittest.TestCase):
         result = affiliate.apply(PRODUCT_URL + "?ref=antigo&x=1")
         self.assertEqual(parse_qs(urlsplit(result).query), {"x": ["1"], "ref": ["novo"]})
 
+    def test_rejects_inactive_payment_user(self):
+        storage = SQLiteOfferStorage()
+        active_users = {"user-1": True, "user-2": False}
+        service = OfferService(
+            StubResolver(), lambda url: PRODUCT_HTML, MercadoLivreExtractor(),
+            ConfiguredAffiliate(AffiliateConfig("ref", "ROBSON")), storage, ManualPublisher(),
+            payment_checker=lambda uid: active_users.get(uid, False),
+        )
+        # Active user succeeds
+        res = service.process("https://meli.la/abc", "user-1")
+        self.assertIsNotNone(res)
+
+        # Inactive user raises OfferProcessingError
+        with self.assertRaises(OfferProcessingError) as error:
+            service.process("https://meli.la/abc", "user-2")
+        self.assertEqual(error.exception.status, OfferStatus.INVALID)
+        self.assertIn("Status de pagamento inativo", str(error.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

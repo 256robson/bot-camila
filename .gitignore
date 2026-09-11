@@ -10,12 +10,20 @@
 # Dependencies (AIOX)
 node_modules/
 node_modules
+.venv/
+venv/
 
 # Build & Logs (AIOX)
 dist/
 build/
 *.log
 logs/
+__pycache__/
+*.pyc
+*.sqlite3
+codeql-db/
+graphify-out/
+%AppData%/
 
 # IDE & OS (AIOX)
 .DS_Store
