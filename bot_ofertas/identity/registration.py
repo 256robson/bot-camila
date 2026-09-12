@@ -100,6 +100,7 @@ class AdminRegistrationService:
         cpf_encrypted = self.cpf_protector.encrypt(normalized_cpf)
         password_salt, password_hash = hash_password(password)
         now = datetime.now(timezone.utc).isoformat()
+        must_change = 1 if (actor_user_id is not None and account_type == "CLIENT") else 0
         connection = self.auth.connection
         try:
             connection.execute("BEGIN IMMEDIATE")
@@ -111,10 +112,10 @@ class AdminRegistrationService:
             connection.execute(
                 """INSERT INTO user_profiles
                 (user_id, full_name, email_normalized, cpf_encrypted, cpf_hash, account_type,
-                 status, payment_status, birth_date, access_valid_from, access_valid_until, created_at, updated_at, revoked_at)
-                VALUES (?, ?, ?, ?, ?, ?, 'ACTIVE', ?, ?, ?, ?, ?, ?, NULL)""",
+                 status, payment_status, birth_date, access_valid_from, access_valid_until, must_change_password, created_at, updated_at, revoked_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'ACTIVE', ?, ?, ?, ?, ?, ?, ?, NULL)""",
                 (user_id, full_name, email, cpf_encrypted, cpf_hash, account_type,
-                 norm_payment_status, clean_birth_date, access_valid_from, access_valid_until, now, now),
+                 norm_payment_status, clean_birth_date, access_valid_from, access_valid_until, must_change, now, now),
             )
             connection.execute("INSERT INTO affiliate_secrets(user_id, code) VALUES (?, '')", (user_id,))
             tenant_row = connection.execute(
@@ -163,8 +164,8 @@ class AdminRegistrationService:
             raise RegistrationError("Nome completo é obrigatório e limitado a 160 caracteres.")
         if not email or len(email.strip()) == 0 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email) or len(email) > 254:
             raise RegistrationError("E-mail é obrigatório e deve ter formato válido.")
-        if len(password) < 12 or len(password) > 256:
-            raise RegistrationError("A senha deve ter entre 12 e 256 caracteres.")
+        if len(password) < 8 or len(password) > 256:
+            raise RegistrationError("A senha deve ter entre 8 e 256 caracteres.")
         if birth_date:
             try:
                 date.fromisoformat(birth_date)

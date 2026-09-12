@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de Uso e Política de Privacidade — KOPI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink:       #1a1a1a;
+      --mid:       #4a4a4a;
+      --muted:     #7a7a7a;
+      --rule:      #e0ddd8;
+      --bg:        #fafaf8;
+      --surface:   #ffffff;
+      --accent:    #1a1a1a;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 40px 120px;
+    }
+
+    /* ── Masthead ── */
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 40px;
+      margin-bottom: 56px;
+      text-align: center;
+    }
+
+    .masthead .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .masthead .tagline {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .masthead .meta {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Document nav ── */
+    .doc-nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 64px;
+    }
+
+    .doc-nav a {
+      padding: 8px 20px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .doc-nav a:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* ── Document block ── */
+    .document {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 56px 60px;
+      margin-bottom: 48px;
+    }
+
+    .document-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .document-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── Intro text ── */
+    .intro {
+      font-size: 0.9rem;
+      color: var(--mid);
+      margin-bottom: 36px;
+      padding-left: 16px;
+      border-left: 2px solid var(--rule);
+      line-height: 1.8;
+    }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--rule);
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    /* ── Clauses ── */
+    .clause {
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    .clause-num {
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .clause-list {
+      margin: 10px 0 10px 20px;
+      list-style: none;
+    }
+
+    .clause-list li {
+      font-size: 0.88rem;
+      color: var(--mid);
+      padding: 4px 0 4px 16px;
+      position: relative;
+      line-height: 1.75;
+    }
+
+    .clause-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 5px;
+      height: 1px;
+      background: var(--muted);
+    }
+
+    /* ── Sub-section label ── */
+    .sub-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 20px;
+      margin-bottom: 6px;
+    }
+
+    /* ── Divider between sections ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 32px 0;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      line-height: 1.8;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; }
+      .doc-nav { display: none; }
+      .document { border: none; padding: 0; box-shadow: none; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .page-wrap { padding: 40px 20px 80px; }
+      .document  { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="brand">KOPI</div>
+    <div class="tagline">Documentos Legais da Plataforma</div>
+    <div class="meta">
+      Porto Alegre, RS, Brasil &nbsp;&middot;&nbsp; Última atualização: 14 de setembro de 2026
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="doc-nav">
+    <a href="#termos">Termos de Uso</a>
+    <a href="#privacidade">Política de Privacidade</a>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  DOCUMENTO 1 — TERMOS DE USO              -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div class="document" id="termos">
+
+    <div class="document-title">Termos de Uso</div>
+    <div class="document-meta">Última atualização: 14 de setembro de 2026 &nbsp;&middot;&nbsp; Foro: Porto Alegre, RS, Brasil</div>
+
+    <p class="intro">
+      Bem-vindo ao <strong>KOPI</strong> ("Plataforma"). Ao cadastrar-se e utilizar os serviços do KOPI,
+      você ("Usuário") declara que leu, compreendeu e concorda integralmente com os presentes Termos de Uso.
+    </p>
+
+    <!-- 1. Objeto -->
+    <div class="section">
+      <div class="section-title">Artigo 1</div>
+      <div class="section-heading">Objeto do Serviço</div>
+
+      <p class="clause"><span class="clause-num">1.1.</span> O <strong>KOPI</strong> consiste em uma solução de software disponibilizada no modelo SaaS (<em>Software as a Service</em>) para centralização, criação, publicação e gestão de ofertas e campanhas comerciais em um único ambiente integrado.</p>
+
+      <p class="clause"><span class="clause-num">1.2.</span> O KOPI <strong>não é</strong> intermediário financeiro, marketplace, processador de pagamentos ou garantidor dos produtos, serviços ou conteúdos veiculados nas ofertas criadas por seus Usuários.</p>
+
+      <p class="clause"><span class="clause-num">1.3.</span> O acesso à Plataforma se dá via navegadores web ou aplicações homologadas pela administração do KOPI.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 2. Cadastro -->
+    <div class="section">
+      <div class="section-title">Artigo 2</div>
+      <div class="section-heading">Cadastro, Acesso e Responsabilidade pela Conta</div>
+
+      <p class="clause"><span class="clause-num">2.1.</span> Para utilizar os recursos do KOPI, o Usuário deverá realizar cadastro prévio, fornecendo dados exatos, completos e atualizados.</p>
+
+      <p class="clause"><span class="clause-num">2.2.</span> O acesso à conta é pessoal, individual e intransferível. O Usuário é o único responsável pela guarda, confidencialidade e uso correto de suas credenciais de acesso (login e senha).</p>
+
+      <p class="clause"><span class="clause-num">2.3.</span> O KOPI não se responsabiliza por acessos não autorizados decorrentes de negligência do Usuário na proteção de suas credenciais.</p>
+
+      <p class="clause"><span class="clause-num">2.4.</span> A administração do KOPI reserva-se o direito de suspender ou encerrar a conta do Usuário em caso de constatação de informações falsas, indícios de fraudes ou violação destes Termos.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 3. Conteúdo -->
+    <div class="section">
+      <div class="section-title">Artigo 3</div>
+      <div class="section-heading">Direitos e Responsabilidades do Usuário sobre o Conteúdo</div>
+
+      <p class="clause"><span class="clause-num">3.1.</span> Todo e qualquer conteúdo cadastrado, veiculado ou distribuído por meio do KOPI — incluindo textos, imagens, logotipos, preços, promessas comerciais, links e políticas de garantia — é de <strong>responsabilidade exclusiva e integral do Usuário</strong>.</p>
+
+      <p class="clause"><span class="clause-num">3.2.</span> É estritamente proibido utilizar o KOPI para criar ou promover ofertas que envolvam:</p>
+
+      <ul class="clause-list">
+        <li>Atividades ilícitas, contrárias à legislação brasileira vigente;</li>
+        <li>Pirataria, violação de direitos autorais, patentes ou marcas registradas de terceiros;</li>
+        <li>Promessas enganosas, fraudulentas ou esquemas financeiros abusivos;</li>
+        <li>Conteúdos discriminatórios, difamatórios, de ódio ou sexualmente explícitos não autorizados.</li>
+      </ul>
+
+      <p class="clause"><span class="clause-num">3.3.</span> O KOPI reserva-se o direito de remover ofertas ou suspender o acesso de contas que violem estas diretrizes, sem aviso prévio e sem dever de qualquer tipo de indenização ao Usuário.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 4. SLA -->
+    <div class="section">
+      <div class="section-title">Artigo 4</div>
+      <div class="section-heading">Nível de Serviço (SLA), Disponibilidade e Limitação de Responsabilidade</div>
+
+      <p class="clause"><span class="clause-num">4.1.</span> O KOPI envida seus melhores esforços técnicos para garantir alta disponibilidade e estabilidade na Plataforma (24/7). No entanto, não garante operação ininterrupta, isenta de erros ou completamente imune a indisponibilidades causadas por:</p>
+
+      <ul class="clause-list">
+        <li>Manutenções técnicas programadas ou emergenciais;</li>
+        <li>Falhas de infraestrutura de telecomunicações ou servidores de terceiros;</li>
+        <li>Eventos de força maior, ataques de negação de serviço (DDoS) ou interferências externas de segurança.</li>
+      </ul>
+
+      <p class="clause"><span class="clause-num">4.2.</span> O KOPI <strong>não responderá</strong>, sob nenhuma hipótese, por:</p>
+
+      <ul class="clause-list">
+        <li>Lucros cessantes, perda de receita, perda de oportunidades comerciais ou danos indiretos sofridos pelo Usuário decorrentes de eventuais indisponibilidades da Plataforma;</li>
+        <li>Problemas no processamento financeiro das vendas realizadas entre o Usuário e seus clientes finais;</li>
+        <li>Conteúdos, promessas e garantias assumidas pelo Usuário perante terceiros.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 5. Propriedade -->
+    <div class="section">
+      <div class="section-title">Artigo 5</div>
+      <div class="section-heading">Propriedade Intelectual</div>
+
+      <p class="clause"><span class="clause-num">5.1.</span> A estrutura, layout, código-fonte, marcas, logotipos, interfaces, algoritmos e banco de dados do KOPI são de propriedade intelectual exclusiva dos seus desenvolvedores e mantenedores, protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998) e Lei do Software (Lei nº 9.609/1998).</p>
+
+      <p class="clause"><span class="clause-num">5.2.</span> A concessão do acesso ao KOPI representa uma licença limitada, revogável, não exclusiva e intransferível de uso do software, não transferindo ao Usuário qualquer direito de propriedade sobre a ferramenta.</p>
+
+      <p class="clause"><span class="clause-num">5.3.</span> O Usuário conserva integralmente os direitos de propriedade intelectual sobre as marcas, textos e arquivos de sua autoria que carregar na Plataforma.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 6. Planos -->
+    <div class="section">
+      <div class="section-title">Artigo 6</div>
+      <div class="section-heading">Planos, Cobrança e Cancelamento</div>
+
+      <p class="clause"><span class="clause-num">6.1.</span> O uso dos recursos do KOPI pode estar vinculado à contratação de planos de assinatura (mensal, anual ou recorrente).</p>
+
+      <p class="clause"><span class="clause-num">6.2.</span> O inadimplemento da assinatura autoriza o KOPI a suspender temporariamente o acesso do Usuário até a regularização do débito.</p>
+
+      <p class="clause"><span class="clause-num">6.3.</span> O cancelamento do plano poderá ser solicitado a qualquer momento pelo painel do Usuário, encerrando a renovação automática para o ciclo seguinte.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 7. Alterações -->
+    <div class="section">
+      <div class="section-title">Artigo 7</div>
+      <div class="section-heading">Alterações dos Termos de Uso</div>
+
+      <p class="clause"><span class="clause-num">7.1.</span> O KOPI poderá atualizar estes Termos periodicamente para refletir melhorias no sistema ou adequações regulatórias.</p>
+
+      <p class="clause"><span class="clause-num">7.2.</span> As alterações entrarão em vigor a partir da data de publicação da versão atualizada na Plataforma. O uso continuado do sistema após a publicação das alterações implica concordância tácita do Usuário.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 8. Foro -->
+    <div class="section">
+      <div class="section-title">Artigo 8</div>
+      <div class="section-heading">Foro de Eleição</div>
+
+      <p class="clause"><span class="clause-num">8.1.</span> Para dirimir quaisquer controvérsias oriundas do presente instrumento, as partes elegem expressamente o Foro da Comarca de <strong>Porto Alegre / RS</strong>, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+    </div>
+
+  </div><!-- /document termos -->
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--  DOCUMENTO 2 — POLÍTICA DE PRIVACIDADE    -->
+  <!-- ═══════════════════════════════════════════ -->
+
+  <div class="document" id="privacidade">
+
+    <div class="document-title">Política de Privacidade</div>
+    <div class="document-meta">Última atualização: 14 de setembro de 2026 &nbsp;&middot;&nbsp; Porto Alegre, RS, Brasil</div>
+
+    <p class="intro">
+      Esta Política de Privacidade descreve como o <strong>KOPI</strong> coleta, utiliza, armazena e
+      protege os dados pessoais dos seus Usuários e visitantes, em estrita conformidade com a
+      <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong> e o
+      <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>.
+    </p>
+
+    <!-- 1. Papéis -->
+    <div class="section">
+      <div class="section-title">Artigo 1</div>
+      <div class="section-heading">Definindo os Papéis na Proteção de Dados</div>
+
+      <p class="clause">Para fins da LGPD, os papéis de tratamento de dados na Plataforma dividem-se em:</p>
+
+      <ul class="clause-list">
+        <li><strong>KOPI como Controlador:</strong> quanto aos dados cadastrais, financeiros e de navegação dos Usuários que contratam e operam a Plataforma KOPI.</li>
+        <li><strong>KOPI como Operador:</strong> quanto aos dados pessoais dos clientes finais/leads capturados, armazenados ou processados pelo Usuário por meio das ofertas criadas dentro do KOPI. O Usuário atua como <strong>Controlador</strong> desses dados, cabendo a ele a responsabilidade legal pela coleta legítima e pela obtenção do consentimento ou base legal adequada de seus próprios clientes.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 2. Dados coletados -->
+    <div class="section">
+      <div class="section-title">Artigo 2</div>
+      <div class="section-heading">Dados Pessoais Coletados e Finalidades</div>
+
+      <p class="clause">Coletamos apenas os dados estritamente necessários para a execução dos serviços e a segurança do sistema.</p>
+
+      <div class="sub-label">2.1. Dados Fornecidos pelo Usuário (Controlador: KOPI)</div>
+
+      <p class="clause"><span class="clause-num">2.1.1.</span> <strong>Dados Cadastrais:</strong> nome completo, CPF ou CNPJ, endereço de e-mail, número de telefone/WhatsApp e endereço comercial.
+      <br>Finalidade: criar a conta de acesso, autenticação de segurança, comunicação transacional e suporte ao cliente.
+      <br>Base Legal (LGPD): Execução de contrato (Art. 7º, V).</p>
+
+      <p class="clause"><span class="clause-num">2.1.2.</span> <strong>Dados Financeiros:</strong> informações para processamento de pagamento da assinatura (dados de cartão de crédito tokenizados ou registros de PIX).
+      <br>Finalidade: processamento das mensalidades e faturamento do serviço SaaS.
+      <br>Base Legal (LGPD): Execução de contrato (Art. 7º, V).</p>
+
+      <div class="sub-label">2.2. Dados de Navegação e Dispositivo</div>
+
+      <p class="clause"><span class="clause-num">2.2.1.</span> <strong>Registros de Acesso:</strong> endereço IP, data e hora de acesso, tipo de navegador, sistema operacional e identificadores do dispositivo.
+      <br>Finalidade: cumprimento de obrigação legal de guarda de logs e prevenção contra fraudes e ataques.
+      <br>Base Legal (LGPD): Cumprimento de obrigação legal (Art. 7º, II — Marco Civil da Internet).</p>
+
+      <div class="sub-label">2.3. Métricas e Desempenho</div>
+
+      <p class="clause"><span class="clause-num">2.3.1.</span> <strong>Métricas de Ofertas:</strong> contagem de visualizações, cliques e taxa de conversão das ofertas publicadas.
+      <br>Finalidade: disponibilizar painéis analíticos e relatórios de desempenho ao Usuário.
+      <br>Base Legal (LGPD): Legítimo interesse (Art. 7º, IX).</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 3. Compartilhamento -->
+    <div class="section">
+      <div class="section-title">Artigo 3</div>
+      <div class="section-heading">Compartilhamento de Dados com Terceiros</div>
+
+      <p class="clause">O KOPI <strong>não comercializa</strong> dados pessoais de Usuários nem de clientes de Usuários. O compartilhamento ocorre de forma restrita e fundamentada com parceiros de tecnologia para viabilizar a prestação dos serviços:</p>
+
+      <ul class="clause-list">
+        <li><strong>Provedores de Hospedagem e Nuvem:</strong> servidores seguros para armazenamento de banco de dados e arquivos.</li>
+        <li><strong>Gateways de Pagamento:</strong> processadores terceirizados para cobrança das assinaturas da plataforma com segurança criptografada.</li>
+        <li><strong>Plataformas de Suporte e Atendimento:</strong> ferramentas de chat e e-mail para prestação de suporte técnico ao Usuário.</li>
+        <li><strong>Autoridades Judiciais ou Regulatórias:</strong> mediante ordem judicial expressa ou requisição de autoridades competentes.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 4. Segurança -->
+    <div class="section">
+      <div class="section-title">Artigo 4</div>
+      <div class="section-heading">Segurança da Informação</div>
+
+      <p class="clause"><span class="clause-num">4.1.</span> O KOPI adota medidas técnicas, organizacionais e administrativas de padrão de mercado para proteger os dados pessoais contra acessos não autorizados, vazamentos, perda ou alteração não permitida.</p>
+
+      <p class="clause"><span class="clause-num">4.2.</span> Entre as medidas adotadas estão:</p>
+
+      <ul class="clause-list">
+        <li>Comunicação criptografada via protocolo HTTPS (TLS/SSL);</li>
+        <li>Armazenamento seguro de senhas por meio de hashes criptográficos;</li>
+        <li>Controle estrito de permissões de acesso ao banco de dados;</li>
+        <li>Backups periódicos.</li>
+      </ul>
+
+      <p class="clause"><span class="clause-num">4.3.</span> Em caso de ocorrência de incidente de segurança relevante que possa gerar risco aos titulares dos dados, o KOPI comunicará os afetados e a Autoridade Nacional de Proteção de Dados (ANPD) nos prazos exigidos pela legislação.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 5. Retenção -->
+    <div class="section">
+      <div class="section-title">Artigo 5</div>
+      <div class="section-heading">Retenção e Eliminação dos Dados</div>
+
+      <p class="clause"><span class="clause-num">5.1.</span> Os dados cadastrais do Usuário serão conservados durante todo o período em que a sua conta estiver ativa na Plataforma.</p>
+
+      <p class="clause"><span class="clause-num">5.2.</span> Em caso de cancelamento da conta:</p>
+
+      <ul class="clause-list">
+        <li>Os registros de aplicação (logs de acesso) serão mantidos sob sigilo pelo prazo mínimo de 6 (seis) meses, conforme exigência do Art. 15 do Marco Civil da Internet;</li>
+        <li>Os dados cadastrais e financeiros poderão ser conservados pelo prazo legal necessário para o cumprimento de obrigações tributárias, fiscais ou defesa em processos judiciais.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 6. Direitos -->
+    <div class="section">
+      <div class="section-title">Artigo 6</div>
+      <div class="section-heading">Direitos dos Titulares de Dados (LGPD)</div>
+
+      <p class="clause">O Usuário, na condição de Titular dos Dados Pessoais, possui os seguintes direitos garantidos pela LGPD (Art. 18):</p>
+
+      <ul class="clause-list">
+        <li>Confirmação da existência de tratamento dos dados;</li>
+        <li>Acesso facilitado aos dados tratados;</li>
+        <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+        <li>Anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+        <li>Revogação do consentimento concedido anteriormente;</li>
+        <li>Exclusão definitiva dos dados pessoais, ressalvadas as hipóteses de guarda legal.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 7. DPO -->
+    <div class="section">
+      <div class="section-title">Artigo 7</div>
+      <div class="section-heading">Exercício dos Direitos e Encarregado de Proteção de Dados (DPO)</div>
+
+      <p class="clause">Para exercer qualquer um dos seus direitos ou sanar dúvidas sobre como tratamos seus dados pessoais, entre em contato diretamente com o nosso Encarregado de Proteção de Dados:</p>
+
+      <ul class="clause-list">
+        <li><strong>Encarregado (DPO):</strong> Suporte &amp; Privacidade KOPI</li>
+        <li><strong>E-mail:</strong> privacidade@kopi.com.br</li>
+        <li><strong>Atendimento:</strong> Porto Alegre, RS — Brasil</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 8. Atualizações -->
+    <div class="section">
+      <div class="section-title">Artigo 8</div>
+      <div class="section-heading">Atualizações desta Política</div>
+
+      <p class="clause"><span class="clause-num">8.1.</span> Esta Política de Privacidade poderá ser revisada periodicamente para acompanhar evoluções tecnológicas ou mudanças operacionais e legislativas.</p>
+
+      <p class="clause"><span class="clause-num">8.2.</span> A versão mais recente estará sempre disponível nesta página com a respectiva data de atualização.</p>
+    </div>
+
+  </div><!-- /document privacidade -->
+
+
+  <!-- Footer -->
+  <footer class="doc-footer">
+    KOPI &mdash; Plataforma SaaS de Gestão de Ofertas e Campanhas Comerciais<br>
+    Porto Alegre, RS, Brasil &nbsp;&middot;&nbsp; privacidade@kopi.com.br<br>
+    <br>
+    Todos os direitos reservados. Documentos sujeitos à legislação brasileira vigente.
+  </footer>
+
+</div><!-- /page-wrap -->
+
+</body>
+</html>

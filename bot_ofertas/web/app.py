@@ -3,9 +3,10 @@ import hmac
 import json
 import os
 import secrets
+from datetime import datetime, timezone
 from urllib.parse import parse_qs
 
-from bot_ofertas.identity import AuthStore
+from bot_ofertas.identity import AdminRegistrationService, AuthStore, CpfProtector
 
 
 class WebApp:
@@ -42,6 +43,14 @@ class WebApp:
                 if cookies.get("session"):
                     self.auth.revoke_session(cookies["session"])
                 return self._json_response(start_response, {"authenticated": False})
+        if path == "/api/admin/clients" and method == "GET":
+            return self._api_admin_get_clients(environ, start_response, user_id, cookies)
+        if path == "/api/admin/create-client" and method == "POST":
+            return self._api_admin_create_client(environ, start_response, user_id, cookies)
+        if path == "/api/admin/operational-cost" and method == "POST":
+            return self._api_admin_add_cost(environ, start_response, user_id, cookies)
+        if path == "/api/admin/manual-payment" and method == "POST":
+            return self._api_admin_add_payment(environ, start_response, user_id, cookies)
         if path == "/api/offer" and method == "POST":
             return self._api_offer(environ, start_response, user_id, cookies)
         if path == "/login" and method == "GET":
@@ -51,9 +60,9 @@ class WebApp:
         if path == "/login" and method == "POST":
             return self._login(environ, start_response)
         if path == "/termos" and method == "GET":
-            return self._serve_markdown_file(start_response, "Termos_de_Uso_e_Politica_de_Privacidade_KOPI.md", "Termos de Uso · KOPI")
+            return self._serve_html_file(start_response, "kopi-termos-politica.html", "Termos de Uso · KOPI")
         if path == "/privacidade" and method == "GET":
-            return self._serve_markdown_file(start_response, "privacy.md", "Política de Privacidade · KOPI")
+            return self._serve_html_file(start_response, "kopi-politica-privacidade-v2.html", "Política de Privacidade · KOPI")
         if path == "/favicon.ico":
             return self._response(start_response, "Não encontrado", "404 Not Found")
         if path == "/logout" and method == "POST":
@@ -64,7 +73,7 @@ class WebApp:
             return self._redirect(start_response, "/login")
         if path == "/" and method == "GET":
             csrf = self.auth.rotate_csrf(cookies["session"])
-            return self._response(start_response, self._dashboard(csrf), extra_headers=[("Set-Cookie", self._cookie("csrf", csrf, httponly=False))])
+            return self._response(start_response, self._dashboard(csrf, user_id=user_id), extra_headers=[("Set-Cookie", self._cookie("csrf", csrf, httponly=False))])
         csrf = cookies.get("csrf", "")
         if path == "/affiliate" and method == "POST":
             form = self._form(environ)
@@ -269,6 +278,14 @@ class WebApp:
             "</html>"
         )
 
+    def _serve_html_file(self, start_response, filename, page_title):
+        file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), filename)
+        if os.path.exists(file_path):
+            with open(file_path, "r", encoding="utf-8") as f:
+                content = f.read()
+            return self._response(start_response, content)
+        return self._response(start_response, "<h1>Arquivo de documento não encontrado</h1>", status="404 Not Found")
+
     def _serve_markdown_file(self, start_response, filename, page_title):
         file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), filename)
         content = ""
@@ -308,8 +325,157 @@ class WebApp:
         )
         return self._response(start_response, html_body)
 
-    def _dashboard(self, csrf):
-        file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "index_user.html")
+    def _is_admin(self, user_id):
+        if not user_id:
+            return False
+        row = self.auth.connection.execute(
+            "SELECT account_type FROM user_profiles WHERE user_id = ?", (user_id,)
+        ).fetchone()
+        return bool(row and row[0] == "ADMINISTRATOR")
+
+    def _api_admin_get_clients(self, environ, start_response, user_id, cookies):
+        if not self._is_admin(user_id):
+            return self._json_response(start_response, {"error": "Acesso não autorizado."}, "403 Forbidden")
+        rows = self.auth.connection.execute(
+            """SELECT u.id, p.full_name, u.email, p.account_type, p.payment_status,
+                      p.access_valid_from, p.access_valid_until, p.must_change_password
+               FROM users u
+               JOIN user_profiles p ON u.id = p.user_id
+               ORDER BY u.id DESC"""
+        ).fetchall()
+        clients = [
+            {
+                "id": r[0],
+                "full_name": r[1],
+                "email": r[2],
+                "account_type": r[3],
+                "payment_status": r[4],
+                "access_valid_from": r[5],
+                "access_valid_until": r[6],
+                "must_change_password": bool(r[7]),
+            }
+            for r in rows
+        ]
+        
+        # Calcular Receita e Custos
+        current_month = datetime.now(timezone.utc).strftime("%Y-%m")
+        rev_row = self.auth.connection.execute(
+            "SELECT COALESCE(SUM(amount_brl), 0) FROM client_payments WHERE period_reference = ?", (current_month,)
+        ).fetchone()
+        cost_row = self.auth.connection.execute(
+            "SELECT COALESCE(SUM(amount_brl), 0) FROM operational_costs WHERE reference_month = ?", (current_month,)
+        ).fetchone()
+        
+        costs_rows = self.auth.connection.execute(
+            "SELECT category, description, amount_brl, created_at FROM operational_costs WHERE reference_month = ? ORDER BY id DESC",
+            (current_month,)
+        ).fetchall()
+        
+        costs_list = [
+            {"category": c[0], "description": c[1], "amount_brl": c[2], "created_at": c[3]}
+            for c in costs_rows
+        ]
+
+        gross_revenue = rev_row[0]
+        total_costs = cost_row[0]
+        net_profit = gross_revenue - total_costs
+
+        return self._json_response(start_response, {
+            "clients": clients,
+            "financials": {
+                "current_month": current_month,
+                "gross_revenue": gross_revenue,
+                "total_costs": total_costs,
+                "net_profit": net_profit,
+                "costs_list": costs_list,
+            }
+        })
+
+    def _api_admin_create_client(self, environ, start_response, user_id, cookies):
+        if not self._is_admin(user_id):
+            return self._json_response(start_response, {"error": "Acesso não autorizado."}, "403 Forbidden")
+        form = self._form(environ)
+        if not self.auth.get_session_user(cookies.get("session", ""), form.get("csrf")):
+            return self._json_response(start_response, {"error": "CSRF inválido."}, "403 Forbidden")
+
+        try:
+            enc_key = bytes.fromhex(os.getenv("BOT_CPF_ENCRYPTION_KEY", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"))
+            hash_key = bytes.fromhex(os.getenv("BOT_CPF_HASH_KEY", "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"))
+            protector = CpfProtector(enc_key, hash_key)
+            service = AdminRegistrationService(self.auth, protector)
+
+            new_client_id = service.register(
+                actor_user_id=user_id,
+                full_name=form.get("full_name", ""),
+                cpf=form.get("cpf", ""),
+                email=form.get("email", ""),
+                password="KOPI2026@",
+                account_type="CLIENT",
+                access_valid_from=form.get("access_valid_from", ""),
+                access_valid_until=form.get("access_valid_until", ""),
+                birth_date=form.get("birth_date") or None,
+                payment_status=form.get("payment_status", "ativo"),
+            )
+            return self._json_response(start_response, {"success": True, "user_id": new_client_id})
+        except Exception as err:
+            return self._json_response(start_response, {"error": str(err)}, "422 Unprocessable Entity")
+
+    def _api_admin_add_cost(self, environ, start_response, user_id, cookies):
+        if not self._is_admin(user_id):
+            return self._json_response(start_response, {"error": "Acesso não autorizado."}, "403 Forbidden")
+        form = self._form(environ)
+        if not self.auth.get_session_user(cookies.get("session", ""), form.get("csrf")):
+            return self._json_response(start_response, {"error": "CSRF inválido."}, "403 Forbidden")
+
+        try:
+            category = form.get("category", "")
+            description = form.get("description", "")
+            amount = float(form.get("amount_brl", 0))
+            ref_month = form.get("reference_month") or datetime.now(timezone.utc).strftime("%Y-%m")
+            now = datetime.now(timezone.utc).isoformat()
+
+            self.auth.connection.execute(
+                "INSERT INTO operational_costs(category, description, amount_brl, reference_month, created_at) VALUES (?, ?, ?, ?, ?)",
+                (category, description, amount, ref_month, now)
+            )
+            self.auth.connection.commit()
+            return self._json_response(start_response, {"success": True})
+        except Exception as err:
+            return self._json_response(start_response, {"error": str(err)}, "422 Unprocessable Entity")
+
+    def _api_admin_add_payment(self, environ, start_response, user_id, cookies):
+        if not self._is_admin(user_id):
+            return self._json_response(start_response, {"error": "Acesso não autorizado."}, "403 Forbidden")
+        form = self._form(environ)
+        if not self.auth.get_session_user(cookies.get("session", ""), form.get("csrf")):
+            return self._json_response(start_response, {"error": "CSRF inválido."}, "403 Forbidden")
+
+        try:
+            target_user_id = int(form.get("user_id"))
+            amount = float(form.get("amount_brl", 0))
+            ref_month = form.get("period_reference") or datetime.now(timezone.utc).strftime("%Y-%m")
+            now = datetime.now(timezone.utc).isoformat()
+
+            self.auth.connection.execute(
+                "INSERT INTO client_payments(user_id, amount_brl, payment_date, period_reference, notes, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (target_user_id, amount, now, ref_month, "Pagamento Manual / Renovação", now)
+            )
+            # Atualizar status de pagamento para ACTIVE
+            self.auth.connection.execute(
+                "UPDATE user_profiles SET payment_status = 'ACTIVE', updated_at = ? WHERE user_id = ?",
+                (now, target_user_id)
+            )
+            self.auth.connection.commit()
+            return self._json_response(start_response, {"success": True})
+        except Exception as err:
+            return self._json_response(start_response, {"error": str(err)}, "422 Unprocessable Entity")
+
+    def _dashboard(self, csrf, user_id=None):
+        if self._is_admin(user_id):
+            file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "tela Administrativo.html")
+        else:
+            file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "index_user.html")
+
         if os.path.exists(file_path):
             with open(file_path, "r", encoding="utf-8") as f:
                 content = f.read()

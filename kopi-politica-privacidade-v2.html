@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — KOPI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink:    #1a1a1a;
+      --mid:    #4a4a4a;
+      --muted:  #7a7a7a;
+      --rule:   #e0ddd8;
+      --bg:     #fafaf8;
+      --surface:#ffffff;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 40px 120px;
+    }
+
+    /* ── Masthead ── */
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 40px;
+      margin-bottom: 56px;
+      text-align: center;
+    }
+
+    .masthead .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .masthead .tagline {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .masthead .meta {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Document ── */
+    .document {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 56px 60px;
+    }
+
+    .document-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .document-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── Sections ── */
+    .section { margin-bottom: 40px; }
+
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--rule);
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    /* ── Clauses ── */
+    .clause {
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    .clause-num {
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    /* ── Company block ── */
+    .company-block {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+
+    .company-block p {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+
+    .company-block strong {
+      color: var(--ink);
+    }
+
+    .company-block a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── Lists ── */
+    .clause-list {
+      margin: 10px 0 10px 20px;
+      list-style: none;
+    }
+
+    .clause-list li {
+      font-size: 0.88rem;
+      color: var(--mid);
+      padding: 4px 0 4px 16px;
+      position: relative;
+      line-height: 1.75;
+    }
+
+    .clause-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 5px;
+      height: 1px;
+      background: var(--muted);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 32px 0;
+    }
+
+    /* ── CTA contact ── */
+    .contact-cta {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--mid);
+    }
+
+    .contact-cta a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      line-height: 1.9;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; }
+      .document { border: none; padding: 0; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .page-wrap { padding: 40px 20px 80px; }
+      .document  { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="brand">KOPI</div>
+    <div class="tagline">Política de Privacidade</div>
+    <div class="meta">
+      Última atualização: Setembro de 2026 &nbsp;&middot;&nbsp; Plataforma KOPI
+    </div>
+  </header>
+
+  <!-- Document -->
+  <div class="document">
+
+    <div class="document-title">Política de Privacidade</div>
+    <div class="document-meta">Setembro de 2026 &nbsp;&middot;&nbsp; Plataforma KOPI</div>
+
+
+    <!-- 1. Identificação -->
+    <div class="section">
+      <div class="section-title">Artigo 1</div>
+      <div class="section-heading">Identificação da Controladora dos Dados</div>
+
+      <p class="clause">A operação, o desenvolvimento e o tratamento dos dados dos usuários no ecossistema do <strong>KOPI</strong> são de responsabilidade exclusiva de:</p>
+
+      <div class="company-block">
+        <p><strong>Razão Social:</strong> VORTEX GESTAO E SOLUCOES LOGISTICAS LTDA</p>
+        <p><strong>CNPJ:</strong> 56.421.945/0001-31</p>
+        <p><strong>Canal Oficial de Atendimento, Suporte e Privacidade (DPO):</strong>
+          <a href="mailto:contato@vortexlogistica.com.br">contato@vortexlogistica.com.br</a>
+        </p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 2. Escopo -->
+    <div class="section">
+      <div class="section-title">Artigo 2</div>
+      <div class="section-heading">Escopo e Coleta de Informações</div>
+
+      <p class="clause">Coletamos estritamente os dados necessários para a execução dos serviços de automação, faturamento, gerenciamento de ofertas e painel administrativo:</p>
+
+      <ul class="clause-list">
+        <li><strong>Dados Cadastrais:</strong> nome, e-mail corporativo, CNPJ e informações de faturamento fornecidas no momento do registro.</li>
+        <li><strong>Dados Operacionais e Transacionais:</strong> informações processadas por meio de integrações oficiais de API, como o processamento de links e dados de ofertas.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 3. Finalidade -->
+    <div class="section">
+      <div class="section-title">Artigo 3</div>
+      <div class="section-heading">Finalidade do Tratamento de Dados</div>
+
+      <p class="clause">As informações coletadas são utilizadas para:</p>
+
+      <ul class="clause-list">
+        <li>Disponibilizar, manter e otimizar as funcionalidades do painel de controle e automação.</li>
+        <li>Processar faturas, assinaturas e gerenciar o relacionamento comercial com os clientes.</li>
+        <li>Garantir a segurança operacional da plataforma, prevenindo fraudes e acessos não autorizados.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 4. Segurança -->
+    <div class="section">
+      <div class="section-title">Artigo 4</div>
+      <div class="section-heading">Segurança da Informação</div>
+
+      <p class="clause">Adotamos rígidas práticas de segurança cibernética, incluindo criptografia em trânsito e em repouso, isolamento de ambientes e controle restrito de acessos via chaves de API, preservando a integridade e a confidencialidade dos dados operacionais da sua empresa.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 5. Direitos LGPD -->
+    <div class="section">
+      <div class="section-title">Artigo 5</div>
+      <div class="section-heading">Direitos do Titular (LGPD)</div>
+
+      <p class="clause">Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), o usuário pode, a qualquer momento, solicitar:</p>
+
+      <ul class="clause-list">
+        <li>A confirmação da existência de tratamento de dados.</li>
+        <li>O acesso aos dados mantidos pela plataforma.</li>
+        <li>A correção de dados incompletos, inexatos ou desatualizados.</li>
+        <li>A exclusão de dados pessoais, ressalvadas as hipóteses legais de retenção.</li>
+      </ul>
+
+      <p class="contact-cta">
+        Para exercer qualquer um dos seus direitos, entre em contato diretamente pelo canal oficial:
+        <a href="mailto:contato@vortexlogistica.com.br">contato@vortexlogistica.com.br</a>
+      </p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 6. Disposições -->
+    <div class="section">
+      <div class="section-title">Artigo 6</div>
+      <div class="section-heading">Disposições Finais</div>
+
+      <p class="clause">A <strong>VORTEX GESTAO E SOLUCOES LOGISTICAS LTDA</strong> reserva-se o direito de atualizar esta Política de Privacidade sempre que necessário para refletir melhorias regulatórias ou alterações técnicas na plataforma KOPI.</p>
+    </div>
+
+    <!-- Footer interno -->
+    <div class="doc-footer">
+      &copy; 2026 VORTEX GESTAO E SOLUCOES LOGISTICAS LTDA. Todos os direitos reservados.<br>
+      KOPI &mdash; Plataforma SaaS de Gestão de Ofertas e Campanhas Comerciais<br>
+      contato@vortexlogistica.com.br
+    </div>
+
+  </div><!-- /document -->
+
+</div><!-- /page-wrap -->
+
+</body>
+</html>

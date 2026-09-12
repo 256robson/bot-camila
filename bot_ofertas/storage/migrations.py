@@ -1,7 +1,7 @@
 import sqlite3
 
 
-LATEST_SCHEMA_VERSION = 3
+LATEST_SCHEMA_VERSION = 4
 
 
 class MigrationError(RuntimeError):
@@ -34,6 +34,7 @@ def migrate(connection: sqlite3.Connection) -> int:
                     birth_date TEXT,
                     access_valid_from TEXT NOT NULL,
                     access_valid_until TEXT NOT NULL,
+                    must_change_password INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
                     revoked_at TEXT,
@@ -101,6 +102,33 @@ def migrate(connection: sqlite3.Connection) -> int:
                 connection.execute("ALTER TABLE user_profiles ADD COLUMN birth_date TEXT")
             connection.execute("UPDATE user_profiles SET payment_status = 'ACTIVE' WHERE account_type = 'ADMINISTRATOR'")
             connection.execute("PRAGMA user_version = 3")
+        if current_version < 4:
+            cursor = connection.execute("PRAGMA table_info(user_profiles)")
+            cols = [row[1] for row in cursor.fetchall()]
+            if "must_change_password" not in cols:
+                connection.execute("ALTER TABLE user_profiles ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0")
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS operational_costs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    category TEXT NOT NULL,
+                    description TEXT NOT NULL,
+                    amount_brl REAL NOT NULL CHECK (amount_brl >= 0),
+                    reference_month TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+            """)
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS client_payments (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    amount_brl REAL NOT NULL CHECK (amount_brl >= 0),
+                    payment_date TEXT NOT NULL,
+                    period_reference TEXT NOT NULL,
+                    notes TEXT,
+                    created_at TEXT NOT NULL
+                )
+            """)
+            connection.execute("PRAGMA user_version = 4")
         connection.commit()
     except Exception as error:
         connection.rollback()

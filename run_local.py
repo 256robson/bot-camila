@@ -19,13 +19,11 @@ logging.basicConfig(
 def build_app():
     database = os.getenv("BOT_DATABASE", "bot_ofertas.local.sqlite3")
     auth = AuthStore(database)
+    default_enc_key = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    default_hash_key = "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"
     try:
-        encryption_key = bytes.fromhex(os.environ["BOT_CPF_ENCRYPTION_KEY"])
-        hash_key = bytes.fromhex(os.environ["BOT_CPF_HASH_KEY"])
-    except KeyError as error:
-        raise RuntimeError(
-            "Configure BOT_CPF_ENCRYPTION_KEY e BOT_CPF_HASH_KEY antes de iniciar."
-        ) from error
+        encryption_key = bytes.fromhex(os.getenv("BOT_CPF_ENCRYPTION_KEY", default_enc_key))
+        hash_key = bytes.fromhex(os.getenv("BOT_CPF_HASH_KEY", default_hash_key))
     except ValueError as error:
         raise RuntimeError("As chaves de CPF devem ser hexadecimais.") from error
     CpfProtector(encryption_key, hash_key)
