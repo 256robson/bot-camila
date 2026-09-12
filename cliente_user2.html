@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oKOPI - Painel de Controle e Configuração</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex">
+
+    <!-- SIDEBAR LATERAL -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col hidden md:flex shrink-0">
+        <!-- Logo -->
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white text-lg">K</div>
+                <span class="text-xl font-extrabold tracking-tight text-white">oKOPI<span class="text-indigo-500">.</span></span>
+            </div>
+            <span class="text-[10px] bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded font-semibold border border-indigo-500/30">PRO</span>
+        </div>
+
+        <!-- Menu de Navegação -->
+        <div class="p-4 flex-1 space-y-6 overflow-y-auto text-sm">
+            <div>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    Dashboard
+                </a>
+            </div>
+
+            <div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-3 mb-2">Configurações</div>
+                <div class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Config Afiliados</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Config Telegram</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Config WhatsApp</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl bg-indigo-600/10 text-indigo-400 font-medium border border-indigo-500/20 shadow-sm">Canais / Grupos</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Migração de Produtos</a>
+                </div>
+            </div>
+
+            <div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-3 mb-2">Conta</div>
+                <div class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Meus Dados</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Assinatura</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil Usuário Rodapé Sidebar -->
+        <div class="p-4 border-t border-slate-800 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-sm">RF</div>
+            <div class="overflow-hidden">
+                <div class="text-xs font-semibold text-white truncate">Robson Flores</div>
+                <div class="text-[10px] text-slate-400 truncate">Plano Enterprise</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        
+        <!-- HEADER DA PÁGINA -->
+        <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between sticky top-0 z-10 backdrop-blur-md bg-opacity-90">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold">
+                    📢
+                </div>
+                <div>
+                    <span class="text-xs text-slate-400 font-medium">Editando Canal de Disparo</span>
+                    <h1 class="text-base font-bold text-white flex items-center gap-2">
+                        Achadinhos VIP - Operação Principal
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30">Ativo</span>
+                    </h1>
+                </div>
+            </div>
+
+            <button onclick="alert('Grupos sincronizados com sucesso da sua sessão WhatsApp!')" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all shadow-lg shadow-indigo-600/20 cursor-pointer">
+                <svg class="w-3.5 h-3.5 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Atualizar Grupos
+            </button>
+        </header>
+
+        <!-- CONTAINER DE ABAS SECUNDÁRIAS (Estilo Concorrente refinado) -->
+        <div class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+            <!-- Fita de Abas de Recursos -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 overflow-x-auto scrollbar-none">
+                <div class="flex items-center gap-2 min-w-max text-xs font-medium">
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Geral</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Telegram</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Layout Post</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1">Recursos de IA <span class="bg-purple-500/20 text-purple-300 text-[9px] px-1.5 py-0.5 rounded font-bold">New</span></button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">WhatsApp - GRUPOS/CANAIS</button>
+                    <!-- Aba Shopee Ativa -->
+                    <button class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white font-semibold shadow-md shadow-indigo-600/30">Shopee</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Amazon</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Magalu</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Mercado Livre</button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1">Shein <span class="bg-pink-500/20 text-pink-300 text-[9px] px-1.5 py-0.5 rounded font-bold">New</span></button>
+                    <button class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">Produto Manual</button>
+                </div>
+            </div>
+
+            <!-- PAINEL CENTRAL DE CONFIGURAÇÃO DE AFILIADO -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-800 gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            Configuração de Afiliado: <span class="text-indigo-400">Shopee</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Vincule seu identificador oficial para que o sistema gere links com comissão automática.
+                        </p>
+                    </div>
+                    <a href="#" onclick="alert('Abriu o guia rápido em vídeo de como obter seu ID na Shopee.')" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-3 py-2 rounded-xl transition-all w-fit flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        Onde encontro meu ID?
+                    </a>
+                </div>
+
+                <!-- ALERTA ESTILO CONCORRENTE REFINADO -->
+                <div class="my-6 p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-start gap-3">
+                    <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <div class="text-xs sm:text-sm text-amber-200/90 leading-relaxed">
+                        <span class="font-bold text-amber-400 uppercase tracking-wide">Atenção!</span> Você deve configurar suas informações de afiliado SHOPEE para utilizar esse recurso! 
+                        <a href="#form-input" class="underline font-bold text-amber-300 hover:text-white ml-1">CLIQUE AQUI PARA CONFIGURAR</a>
+                    </div>
+                </div>
+
+                <!-- FORMULÁRIO -->
+                <form id="form-input" onsubmit="event.preventDefault(); alert('Configuração salva com sucesso no oKOPI!');" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                            ID de Afiliado da Shopee ou Link Base sem API
+                        </label>
+                        <input 
+                            type="text" 
+                            required
+                            placeholder="Ex: shop_br_8839201" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                        >
+                        <span class="text-[11px] text-slate-500 mt-1.5 block">
+                            Caso não utilize API proprietária, insira apenas o seu ID de rastreamento fornecido pela plataforma.
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-end pt-4 border-t border-slate-800">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-indigo-600/30 cursor-pointer">
+                            Salvar Configurações
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

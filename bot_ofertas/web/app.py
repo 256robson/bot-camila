@@ -309,6 +309,11 @@ class WebApp:
         return self._response(start_response, html_body)
 
     def _dashboard(self, csrf):
+        file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "index_user.html")
+        if os.path.exists(file_path):
+            with open(file_path, "r", encoding="utf-8") as f:
+                content = f.read()
+            return content.replace("{{CSRF_TOKEN}}", escape(csrf))
         return f"<!doctype html><html lang='pt-BR'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Oferta</title><main><h1>Nova oferta</h1><form method='post' action='/offer'><input type='hidden' name='csrf' value='{escape(csrf)}'><label>Link do Mercado Livre<input name='url' type='url' required></label><button>Gerar prévia</button></form><form method='post' action='/affiliate'><input type='hidden' name='csrf' value='{escape(csrf)}'><label>Código de afiliado<input name='affiliate_code' type='password' autocomplete='off'></label><button>Salvar código</button></form></main>"
 
     @staticmethod
