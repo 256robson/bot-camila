@@ -1,7 +1,6 @@
 import os
 import logging
 from wsgiref.simple_server import make_server
-from whitenoise import WhiteNoise
 
 from bot_ofertas.core.service import OfferService
 from bot_ofertas.identity import AuthStore, CpfProtector
@@ -33,17 +32,9 @@ def build_app():
         ConfiguredAffiliate(AffiliateConfig("ref", affiliate_code)),
         SQLiteOfferStorage(database), ManualPublisher(),
     )
-    
-    # API Backend
-    app = WebApp(auth, offer_service=service, secure_cookies=os.getenv("BOT_SECURE_COOKIES") == "1")
-    
-    # Servir arquivos estáticos (Frontend React Build) no index
-    dist_dir = os.path.join(os.path.dirname(__file__), "dist")
-    if os.path.isdir(dist_dir):
-        app = WhiteNoise(app, root=dist_dir, index_file=True)
-        logging.getLogger("bot_ofertas").info("WhiteNoise ativado servindo arquivos de /dist")
-        
-    return app
+
+    # Backend WSGI serve diretamente as telas HTML (login, admin, usuário); build React legado desativado.
+    return WebApp(auth, offer_service=service, secure_cookies=os.getenv("BOT_SECURE_COOKIES") == "1")
 
 
 if __name__ == "__main__":
