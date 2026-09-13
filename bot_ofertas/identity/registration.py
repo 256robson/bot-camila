@@ -118,20 +118,12 @@ class AdminRegistrationService:
                  norm_payment_status, clean_birth_date, access_valid_from, access_valid_until, must_change, now, now),
             )
             connection.execute("INSERT INTO affiliate_secrets(user_id, code) VALUES (?, '')", (user_id,))
-            tenant_row = connection.execute(
-                "SELECT tenant_id FROM tenant_memberships WHERE user_id = ? LIMIT 1",
-                (actor_user_id,),
-            ).fetchone() if actor_user_id else None
-            if tenant_row:
-                tenant_id = tenant_row[0]
-                role = "ADMINISTRATOR" if account_type == "ADMINISTRATOR" else "CLIENT"
-            else:
-                tenant_cursor = connection.execute(
-                    "INSERT INTO tenants(name, slug, created_at) VALUES (?, ?, ?)",
-                    (full_name, f"tenant-{user_id}", now),
-                )
-                tenant_id = tenant_cursor.lastrowid
-                role = "OWNER"
+            tenant_cursor = connection.execute(
+                "INSERT INTO tenants(name, slug, created_at) VALUES (?, ?, ?)",
+                (full_name, f"tenant-{user_id}", now),
+            )
+            tenant_id = tenant_cursor.lastrowid
+            role = "OWNER"
             connection.execute(
                 "INSERT INTO tenant_memberships(tenant_id, user_id, role, created_at) VALUES (?, ?, ?, ?)",
                 (tenant_id, user_id, role, now),

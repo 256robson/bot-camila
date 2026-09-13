@@ -5,6 +5,7 @@ from bot_ofertas.core.models import OfferStatus
 from bot_ofertas.core.service import OfferProcessingError, OfferService
 from bot_ofertas.marketplaces.mercado_livre.affiliate import AffiliateConfig, ConfiguredAffiliate
 from bot_ofertas.marketplaces.mercado_livre.extractor import MercadoLivreExtractor
+from bot_ofertas.publishers.gemini import GeminiPublisher
 from bot_ofertas.publishers.manual import ManualPublisher
 from bot_ofertas.storage import SQLiteOfferStorage
 
@@ -38,7 +39,7 @@ class Phase1Tests(unittest.TestCase):
         result = service.process("https://meli.la/abc", "user-1")
         self.assertEqual(result.product.title, "Kit Exemplo 30 Pecas")
         self.assertEqual(parse_qs(urlsplit(result.product.affiliate_url).query)["ref"], ["ROBSON"])
-        self.assertIn("Por R$ 37.00", result.publication.text)
+        self.assertIn("Por apenas: R$ 37,00", result.publication.text)
         self.assertEqual(storage.count_captures(), 1)
 
     def test_rejects_non_product_link(self):
@@ -59,6 +60,26 @@ class Phase1Tests(unittest.TestCase):
         affiliate = ConfiguredAffiliate(AffiliateConfig("ref", "novo"))
         result = affiliate.apply(PRODUCT_URL + "?ref=antigo&x=1")
         self.assertEqual(parse_qs(urlsplit(result).query), {"x": ["1"], "ref": ["novo"]})
+
+    def test_gemini_hook_preserves_deterministic_offer_data(self):
+        class Response:
+            def read(self):
+                return b'{"candidates":[{"content":{"parts":[{"text":"Deixe sua rotina mais pratica"}]}}]}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return None
+
+        publisher = GeminiPublisher("test-key", opener=lambda *_args, **_kwargs: Response())
+        product = MercadoLivreExtractor().extract(PRODUCT_URL, PRODUCT_HTML)
+        product = type(product)(**{**product.__dict__, "affiliate_url": "https://meli.la/oferta?ref=ROBSON"})
+        publication = publisher.publish(product)
+
+        self.assertIn("✨ Deixe sua rotina mais pratica ✨", publication.text)
+        self.assertIn("Por apenas: R$ 37,00", publication.text)
+        self.assertIn("https://meli.la/oferta?ref=ROBSON", publication.text)
 
     def test_rejects_inactive_payment_user(self):
         storage = SQLiteOfferStorage()

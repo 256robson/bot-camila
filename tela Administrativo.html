@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KOPI | Painel Administrativo</title>
+  <title>Kopi | Painel Administrativo</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
     .tab-content { display: none; }
@@ -17,12 +17,12 @@
 </head>
 <body class="bg-[#040812] text-slate-100 font-sans antialiased overflow-x-hidden">
 
-  <!-- LAYOUT MESTRE -->
+  <!-- LAYOUT MESTRE: Fundo Noturno Unificado com Glow Ambiental -->
   <div class="relative min-h-screen flex">
     
-    <!-- Glow de Fundo -->
+    <!-- Luzes de Fundo Ambientais (Efeito OLED / Profundidade) -->
     <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
-    <div class="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
 
     <!-- SIDEBAR ESQUERDA -->
     <aside class="w-64 bg-slate-950/80 backdrop-blur-2xl border-r border-white/[0.06] flex flex-col justify-between z-20 sticky top-0 h-screen shrink-0">
@@ -30,11 +30,11 @@
         
         <!-- Logo Kopi -->
         <div class="flex items-center gap-3 mb-8">
-          <div class="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-amber-400/20">
+          <div class="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center font-bold text-slate-950 text-lg shadow-lg shadow-amber-400/20">
             K
           </div>
           <div>
-            <span class="font-bold tracking-tight text-white block text-base leading-none">KOPI</span>
+            <span class="font-bold tracking-tight text-white block text-base leading-none">Kopi</span>
             <span class="text-[10px] text-slate-400 uppercase tracking-widest mt-1 block">Painel Administrativo</span>
           </div>
         </div>
@@ -42,33 +42,58 @@
         <!-- Menu de Navegação -->
         <nav class="space-y-1.5 text-sm">
           
-          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400/10 text-amber-400 border border-amber-400/20 font-medium transition-all cursor-pointer">
+          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400/10 text-amber-400 border border-amber-400/20 font-medium transition-all group cursor-pointer">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
             Dashboard Geral
           </button>
 
-          <button onclick="switchTab('clientes')" id="nav-clientes" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all cursor-pointer">
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <button onclick="switchTab('clientes')" id="nav-clientes" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             Clientes
           </button>
 
-          <button onclick="switchTab('financeiro')" id="nav-financeiro" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all cursor-pointer">
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <button onclick="switchTab('plataformas')" id="nav-plataformas" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Plataformas de Vendas
+          </button>
+
+          <button onclick="switchTab('financeiro')" id="nav-financeiro" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             Financeiro & Custos
+          </button>
+
+          <button onclick="switchTab('recorrencia')" id="nav-recorrencia" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Assinaturas e Recorrência
+          </button>
+
+          <button onclick="switchTab('projecoes')" id="nav-projecoes" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Projeções e Métricas
+          </button>
+
+          <button onclick="switchTab('operacional')" id="nav-operacional" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Operacional
+          </button>
+
+          <button onclick="switchTab('logs')" id="nav-logs" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Logs e Auditoria
           </button>
 
         </nav>
       </div>
 
-      <!-- Rodapé da Sidebar com Logoff Ativo -->
-      <div class="p-4 border-t border-white/[0.06] bg-slate-950/60">
+      <!-- Rodapé da Sidebar (Perfil do Administrador & Logout) -->
+      <div class="p-4 border-t border-white/[0.06] bg-slate-950/40">
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center font-bold text-amber-400 text-xs">
-              R
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <div class="w-8 h-8 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center font-bold text-amber-400 text-xs shrink-0">
+              K
             </div>
             <div class="overflow-hidden">
-              <div class="text-xs font-semibold text-white truncate max-w-[110px]" id="user-display-name">Robson Dias Flores</div>
+              <div class="text-xs font-semibold text-white truncate max-w-[110px]" id="user-display-name">{{USER_NAME}}</div>
               <div class="text-[10px] text-emerald-400 flex items-center gap-1 mt-0.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 Administrador
@@ -88,22 +113,23 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-1 overflow-y-auto relative z-10 p-8 space-y-8">
       
-      <!-- Topo / Header da Página com Relógio Digital 24h -->
+      <!-- Topo / Header da Página com Relógio e Saudação Dinâmica -->
       <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.06] pb-6">
         <div>
           <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1 font-semibold flex items-center gap-2">
-            <span id="current-date">SEGUNDA-FEIRA, 12 SET 2026</span>
+            <span id="current-date">DATA CORRENTE</span>
             <span>•</span>
             <span id="digital-clock" class="text-amber-400 font-mono font-bold text-xs bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20">--:--:--</span>
           </div>
           <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <span id="greeting-text">Bom dia</span>, Robson Dias Flores
+            <span id="greeting-text">Bom dia</span>, {{USER_NAME}}
           </h1>
+          <p class="text-sm text-slate-400 mt-0.5">Aqui está o controle completo e a saúde da sua operação.</p>
         </div>
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Sistema online · Dados atualizados em tempo real (1min)
+            Sistema online · Conexão Segura SQLite
           </span>
         </div>
       </header>
@@ -111,106 +137,254 @@
       <!-- TAB 1: DASHBOARD GERAL -->
       <div id="tab-dashboard" class="tab-content active space-y-8">
 
-        <!-- GERADOR DE OFERTAS OFICIAL (ADMINISTRADOR) -->
+        <!-- GERADOR DE OFERTAS (Widget de Destaque Conectado) -->
         <section class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl relative overflow-hidden">
           <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Gerador de Ofertas (Ativo)</div>
+          <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Gerador de Ofertas</div>
           <h2 class="text-base font-semibold text-white mb-1">Transforme um link em uma oferta pronta</h2>
-          <p class="text-xs text-slate-400 mb-4">Cole um link individual do Mercado Livre (curto `meli.la` ou completo) para processar e gerar a cópia promocional.</p>
+          <p class="text-xs text-slate-400 mb-4">Cole um link individual do Mercado Livre para buscar os dados reais do produto e aplicar sua tag.</p>
           
-          <form method="post" action="/offer" class="space-y-3 max-w-2xl">
+          <form id="offer-generator-form" class="space-y-3 max-w-2xl">
             <input type="hidden" name="csrf" value="{{CSRF_TOKEN}}">
             <div class="flex flex-col sm:flex-row gap-3">
               <div class="flex-1 relative">
-                <input type="url" name="url" required placeholder="https://meli.la/1PMC9QE" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 transition-colors font-mono">
+                <input type="url" name="url" required placeholder="https://meli.la/1PMC9QE" class="w-full bg-slate-950/60 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 transition-colors font-mono">
               </div>
-              <button type="submit" class="px-6 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl text-xs transition-all shadow-lg shadow-amber-400/10 flex items-center justify-center gap-2 cursor-pointer">
+              <button id="offer-submit-button" type="submit" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl text-xs transition-all shadow-lg shadow-amber-400/10 flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-wait">
                 Processar Oferta →
               </button>
             </div>
           </form>
+          <p id="offer-error" class="hidden mt-3 text-xs text-red-300" role="alert"></p>
+
+          <section id="offer-preview" class="hidden mt-6 border-t border-white/[0.08] pt-6" aria-live="polite">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <h3 class="text-sm font-semibold text-white">Oferta gerada</h3>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Pronta para revisão</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-5 rounded-xl bg-slate-950/50 border border-white/[0.08] p-4">
+              <img id="offer-preview-image" class="w-full md:w-36 aspect-square object-contain bg-white rounded-lg" alt="">
+              <div class="min-w-0 space-y-3">
+                <div>
+                  <p id="offer-preview-marketplace" class="text-[10px] uppercase tracking-wider font-bold text-slate-400"></p>
+                  <h4 id="offer-preview-title" class="mt-1 text-base font-semibold text-white"></h4>
+                </div>
+                <div class="flex flex-wrap items-end gap-x-3 gap-y-1">
+                  <span id="offer-preview-current-price" class="text-2xl font-extrabold text-amber-400"></span>
+                  <span id="offer-preview-original-price" class="text-xs text-slate-400 line-through"></span>
+                  <span id="offer-preview-discount" class="text-xs font-bold text-emerald-400"></span>
+                </div>
+                <p id="offer-preview-savings" class="text-xs text-slate-300"></p>
+                <a id="offer-preview-link" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full truncate text-xs font-semibold text-sky-400 hover:text-sky-300 underline underline-offset-4"></a>
+                <p class="text-[11px] leading-relaxed text-slate-400">Preço e estoque podem mudar sem aviso prévio. Confirme as condições diretamente no Mercado Livre.</p>
+                <pre id="offer-preview-copy" class="whitespace-pre-wrap break-words rounded-lg bg-black/20 border border-white/[0.05] p-3 text-xs leading-relaxed text-slate-300 font-sans"></pre>
+              </div>
+            </div>
+          </section>
         </section>
 
-        <!-- SEÇÃO: RESUMO DO MÊS (KPIs ZERADOS E REAIS DO BANCO) -->
+        <!-- SEÇÃO: RESUMO DO MÊS (INDICADORES PRINCIPAIS DO BANCO) -->
         <section class="space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Resumo do Mês Corrente</span>
-              <h2 class="text-lg font-bold text-white tracking-tight">Indicadores Principais (Banco de Dados)</h2>
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Resumo do mês</span>
+              <h2 class="text-lg font-bold text-white tracking-tight">Indicadores principais</h2>
             </div>
-            <div class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-xs font-medium text-amber-400 font-mono">
-              Atualização Automática (60s)
+            <div class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-xs font-medium text-slate-300 flex items-center gap-2 font-mono">
+              <span id="current-month-badge">Mês Atual</span>
             </div>
           </div>
 
-          <!-- GRID DE KPI CARDS REAIS -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- GRID DE KPI CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             
-            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all">
-              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Clientes Cadastrados</div>
-              <div class="text-3xl font-extrabold text-white mt-2" id="kpi-total-clients">0</div>
-              <div class="text-xs text-slate-400 mt-2">Base real cadastrada</div>
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Clientes ativos</div>
+              <div class="text-3xl font-extrabold text-white mt-2" id="kpi-active-clients">0</div>
+              <div class="text-xs text-emerald-400 mt-2 font-medium" id="kpi-total-clients-sub">0 cadastrados</div>
             </div>
 
-            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all">
-              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Clientes Ativos</div>
-              <div class="text-3xl font-extrabold text-emerald-400 mt-2" id="kpi-active-clients">0</div>
-              <div class="text-xs text-emerald-400/80 mt-2 font-medium">Pagamento em dia</div>
-            </div>
-
-            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all">
-              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Receita Bruta do Mês</div>
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Receita do mês</div>
               <div class="text-3xl font-extrabold text-white mt-2" id="kpi-gross-revenue">R$ 0,00</div>
-              <div class="text-xs text-slate-400 mt-2">Soma de recebimentos</div>
+              <div class="text-xs text-emerald-400 mt-2 font-medium">Faturamento bruto</div>
             </div>
 
-            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all">
-              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Lucro Líquido do Mês</div>
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Custos Ops</div>
+              <div class="text-3xl font-extrabold text-white mt-2" id="kpi-total-costs">R$ 0,00</div>
+              <div class="text-xs text-slate-400 mt-2">Despesas registradas</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Lucro Líquido</div>
               <div class="text-3xl font-extrabold text-amber-400 mt-2" id="kpi-net-profit">R$ 0,00</div>
-              <div class="text-xs text-slate-400 mt-2">Receita Total - Custos Ops</div>
+              <div class="text-xs text-amber-400/80 mt-2 font-medium">Receita - Custos</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Recorrência</div>
+              <div class="text-3xl font-extrabold text-white mt-2" id="kpi-recurrence-rate">100%</div>
+              <div class="text-xs text-emerald-400 mt-2 font-medium">Base ativa no prazo</div>
             </div>
 
           </div>
         </section>
 
-        <!-- AÇÃO ANTECIPADA: MONITORAMENTO DE CLIENTES AUSENTES (+14 Dias sem Acesso) -->
-        <section class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">AÇÃO ANTECIPADA</span>
-              <h3 class="text-sm font-semibold text-white">Clientes sem Acesso há mais de 14 Dias (Risco de Engajamento)</h3>
+        <!-- SEÇÃO GRÁFICOS E AÇÃO ANTECIPADA -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Crescimento de Clientes -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <h2 class="text-base font-semibold text-white">Crescimento de clientes</h2>
+                <span class="text-xs font-bold text-white"><span id="chart-total-clients">0</span> <span class="text-slate-400 font-normal">clientes</span></span>
+              </div>
+              <p class="text-xs text-slate-400 mb-6">Base ativa nos últimos 12 meses</p>
             </div>
-            <span class="text-xs font-mono text-neutral-400" id="churn-count">0 clientes identificados</span>
+            <div class="h-40 flex items-end justify-between gap-2 pt-4 border-b border-white/[0.06] pb-2">
+              <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[40%] transition-all"></div>
+              <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[50%] transition-all"></div>
+              <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[55%] transition-all"></div>
+              <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[60%] transition-all"></div>
+              <div class="w-full bg-blue-500/30 hover:bg-blue-500/50 rounded-t-md h-[65%] transition-all"></div>
+              <div class="w-full bg-blue-500/30 hover:bg-blue-500/50 rounded-t-md h-[70%] transition-all"></div>
+              <div class="w-full bg-blue-500/40 hover:bg-blue-500/60 rounded-t-md h-[75%] transition-all"></div>
+              <div class="w-full bg-blue-500/50 hover:bg-blue-500/70 rounded-t-md h-[80%] transition-all"></div>
+              <div class="w-full bg-blue-500/60 hover:bg-blue-500/80 rounded-t-md h-[85%] transition-all"></div>
+              <div class="w-full bg-blue-500/70 hover:bg-blue-500/90 rounded-t-md h-[90%] transition-all"></div>
+              <div class="w-full bg-blue-500/80 hover:bg-blue-500 rounded-t-md h-[95%] transition-all"></div>
+              <div class="w-full bg-amber-400 rounded-t-md h-[100%] shadow-lg shadow-amber-400/20"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-500 pt-2 font-mono">
+              <span>Out</span><span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span>
+            </div>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Monitora clientes que não realizam login na plataforma há mais de 14 dias para que a equipe de suporte possa entrar em contato preventivamente via WhatsApp/E-mail.
-          </p>
-          <div id="churn-list-container" class="text-xs text-slate-500 pt-2 border-t border-white/5">
-            Nenhum cliente em risco no momento.
+
+          <!-- Receita Mensal -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <h2 class="text-base font-semibold text-white">Receita mensal</h2>
+                <span class="text-xs font-bold text-white" id="chart-revenue-text">R$ 0,00 <span class="text-slate-400 font-normal">este mês</span></span>
+              </div>
+              <p class="text-xs text-slate-400 mb-6">Receita bruta consolidada</p>
+            </div>
+            <div class="h-40 flex items-center justify-center relative border border-dashed border-white/10 rounded-xl bg-slate-950/20">
+              <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-blue-600/20 to-transparent rounded-b-xl"></div>
+              <svg class="w-full h-full text-blue-500/60 px-2" viewBox="0 0 100 40" preserveAspectRatio="none">
+                <path d="M0,35 Q20,25 40,30 T80,10 T100,5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <div class="absolute right-6 top-10 w-2.5 h-2.5 rounded-full bg-amber-400 shadow-lg shadow-amber-400/50 animate-ping"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-500 pt-2 font-mono">
+              <span>Out</span><span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span>
+            </div>
+          </div>
+
+          <!-- Risco de Churn & Próximos Movimentos -->
+          <div class="space-y-6 flex flex-col justify-between">
+            
+            <!-- Risco de Churn -->
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl flex flex-col justify-between flex-1">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] uppercase font-bold text-amber-400 tracking-wider">Ação antecipada</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20" id="badge-churn-count">0 CLIENTES</span>
+                </div>
+                <h3 class="text-sm font-semibold text-white mb-3">Atenção e Monitoramento</h3>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between p-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+                    <span class="text-slate-300">Clientes Inativos no Sistema</span>
+                    <span class="font-bold text-white" id="count-inactive-clients">0</span>
+                  </div>
+                  <div class="flex justify-between p-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+                    <span class="text-slate-300">Vencimento nos Próximos 7 Dias</span>
+                    <span class="font-bold text-white" id="count-expiring-clients">0</span>
+                  </div>
+                </div>
+              </div>
+              <button onclick="switchTab('clientes')" class="w-full mt-4 py-2 px-3 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 text-amber-400 border border-amber-400/20 font-semibold text-xs transition-all cursor-pointer">
+                Ver todos os clientes →
+              </button>
+            </div>
+
+            <!-- Próximos Movimentos -->
+            <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl">
+              <div class="text-xs font-semibold text-white mb-3">Próximos movimentos</div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                  <div class="text-xs font-bold text-emerald-400" id="dash-active-count">0</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Em Dia</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                  <div class="text-xs font-bold text-amber-400" id="dash-pending-count">0</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Pendentes</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                  <div class="text-xs font-bold text-blue-400" id="dash-revenue-projection">R$ 0,00</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Receita Atual</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- TABELA OPERACIONAL DE CLIENTES RECENTES (INTEGRADA COM BANCO) -->
+        <section class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Base de Clientes</span>
+              <h2 class="text-base font-semibold text-white">Clientes cadastrados recentemente</h2>
+            </div>
+            <button onclick="switchTab('clientes')" class="text-xs font-medium text-amber-400 hover:underline cursor-pointer">Ver todos / Gerenciar</button>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/[0.06] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  <th class="pb-3 px-4">Cliente</th>
+                  <th class="pb-3 px-4">Status</th>
+                  <th class="pb-3 px-4">Perfil</th>
+                  <th class="pb-3 px-4">Acesso Desde</th>
+                  <th class="pb-3 px-4">Próxima Renovação</th>
+                  <th class="pb-3 px-4 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-clients-body" class="divide-y divide-white/[0.04] text-xs">
+                <tr>
+                  <td colspan="6" class="py-6 text-center text-slate-500">Nenhum cliente cadastrado no banco. Clique em "Clientes" para cadastrar.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
       </div><!-- /tab-dashboard -->
 
-      <!-- TAB 2: GESTÃO DE CLIENTES -->
+      <!-- TAB 2: GESTÃO DE CLIENTES (COM CADASTRO NOVO) -->
       <div id="tab-clientes" class="tab-content space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-xl font-bold text-white tracking-tight">Base e Gestão de Clientes</h2>
-            <p class="text-xs text-slate-400 mt-1">Cadastre novos usuários, acompanhe o período de acesso e altere o status de pagamento.</p>
+            <p class="text-xs text-slate-400 mt-1">Cadastre novos usuários, acompanhe o período de acesso e configure o status de pagamento.</p>
           </div>
           <button onclick="openClientModal()" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl text-xs transition-all shadow-lg shadow-amber-400/10 flex items-center gap-2 cursor-pointer w-fit">
             <span>+</span> Cadastrar Novo Cliente
           </button>
         </div>
 
-        <!-- TABELA DE CLIENTES REAL DO BANCO DE DADOS -->
+        <!-- TABELA DE CLIENTES COMPLETA DO BANCO DE DADOS -->
         <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-white/[0.06] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 <th class="pb-3 px-4">Nome do Cliente</th>
-                <th class="pb-3 px-4">E-mail</th>
+                <th class="pb-3 px-4">E-mail de Acesso</th>
                 <th class="pb-3 px-4">Perfil</th>
                 <th class="pb-3 px-4">Pagamento</th>
                 <th class="pb-3 px-4">Acesso Desde</th>
@@ -218,7 +392,7 @@
                 <th class="pb-3 px-4 text-right">Ação</th>
               </tr>
             </thead>
-            <tbody id="clients-table-body" class="divide-y divide-white/[0.04] text-xs">
+            <tbody id="clients-table-body" class="divide-y border-white/[0.04] text-xs">
               <tr>
                 <td colspan="7" class="py-8 text-center text-slate-500">Carregando lista de clientes do banco...</td>
               </tr>
@@ -226,6 +400,171 @@
           </table>
         </div>
       </div><!-- /tab-clientes -->
+
+      <!-- TAB: PLATAFORMAS DE VENDAS -->
+      <div id="tab-plataformas" class="tab-content space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-tight">Plataformas de Vendas & Canais</h2>
+            <p class="text-xs text-slate-400 mt-1">Status dos marketplaces suportados e canais de automação do sistema.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-400/10 text-amber-400 border border-amber-400/20">
+            Visão Geral das Plataformas
+          </span>
+        </div>
+
+        <!-- FITA SUPERIOR DE STATUS DAS PLATAFORMAS (Espelho da Tela do Cliente) -->
+        <div class="bg-slate-900/60 border border-white/[0.08] rounded-2xl p-4 overflow-x-auto scrollbar-none">
+          <div class="flex items-center gap-2 min-w-max text-xs font-medium">
+            <!-- Mercado Livre (Ativo) -->
+            <div class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-semibold shadow-md shadow-amber-400/20 flex items-center gap-2">
+              <span id="platform-mercado-livre-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
+              <span>Mercado Livre</span>
+              <span id="platform-mercado-livre-badge" class="bg-slate-950/20 text-slate-950 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Sem verificação</span>
+            </div>
+
+            <!-- Telegram -->
+            <div class="px-3.5 py-2 rounded-xl text-slate-300 bg-white/[0.04] border border-white/[0.06] flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.97 9.28c-.15.67-.54.83-1.1.61l-3.01-2.22-1.45 1.4c-.16.16-.3.3-.61.3l.21-3.04 5.54-5.01c.24-.21-.05-.33-.37-.12l-6.85 4.31-2.95-.92c-.64-.2-.65-.64.13-.95l11.53-4.44c.53-.2 1 .15.83.82z"/></svg>
+              <span>Telegram</span>
+              <span class="bg-sky-500/20 text-sky-400 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Conectado</span>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="px-3.5 py-2 rounded-xl text-slate-300 bg-white/[0.04] border border-white/[0.06] flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              <span>WhatsApp</span>
+              <span class="bg-emerald-500/20 text-emerald-400 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Conectado</span>
+            </div>
+
+            <!-- Shopee (Em breve) -->
+            <div class="px-3.5 py-2 rounded-xl text-slate-400 bg-white/[0.02] border border-white/[0.05] flex items-center gap-2 opacity-80">
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+              <span>Shopee</span>
+              <span class="bg-orange-500/20 text-orange-400 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Em breve</span>
+            </div>
+
+            <!-- Amazon (Em breve) -->
+            <div class="px-3.5 py-2 rounded-xl text-slate-400 bg-white/[0.02] border border-white/[0.05] flex items-center gap-2 opacity-80">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+              <span>Amazon</span>
+              <span class="bg-amber-500/20 text-amber-400 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Em breve</span>
+            </div>
+
+            <!-- Magalu (Em breve) -->
+            <div class="px-3.5 py-2 rounded-xl text-slate-400 bg-white/[0.02] border border-white/[0.05] flex items-center gap-2 opacity-80">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span>
+              <span>Magalu</span>
+              <span class="bg-blue-500/20 text-blue-400 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Em breve</span>
+            </div>
+
+            <!-- Shein (Em breve) -->
+            <div class="px-3.5 py-2 rounded-xl text-slate-400 bg-white/[0.02] border border-white/[0.05] flex items-center gap-2 opacity-80">
+              <span class="w-2.5 h-2.5 rounded-full bg-pink-500 inline-block"></span>
+              <span>Shein</span>
+              <span class="bg-pink-500/20 text-pink-300 text-[9px] px-1.5 py-0.2 rounded font-bold uppercase">Em breve</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARDS DETALHADOS DAS PLATAFORMAS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          
+          <!-- Card Mercado Livre -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-amber-400/30 p-5 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                <h3 class="text-base font-bold text-white">Mercado Livre</h3>
+              </div>
+              <span id="platform-mercado-livre-card-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20 uppercase">Sem verificação</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-3">Extrator com resolução de links curtos `meli.la`, injeção de afiliado e cálculo de histórico de preços.</p>
+            <div id="platform-mercado-livre-detail" class="text-[11px] text-slate-400 flex items-center gap-1.5 font-medium">
+              Aguardando primeira verificação do motor de extração
+            </div>
+          </div>
+
+          <!-- Card Telegram -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.97 9.28c-.15.67-.54.83-1.1.61l-3.01-2.22-1.45 1.4c-.16.16-.3.3-.61.3l.21-3.04 5.54-5.01c.24-.21-.05-.33-.37-.12l-6.85 4.31-2.95-.92c-.64-.2-.65-.64.13-.95l11.53-4.44c.53-.2 1 .15.83.82z"/></svg>
+                <h3 class="text-base font-bold text-white">Telegram</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase">Conectado</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-3">Disparo automatizado de posts com foto, texto e botões para canais e grupos de ofertas.</p>
+            <div class="text-[11px] text-slate-400">Integração Bot API oficial</div>
+          </div>
+
+          <!-- Card WhatsApp -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                <h3 class="text-base font-bold text-white">WhatsApp</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase">Conectado</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-3">Formatação instantânea de copy para 1-Click forwarding em grupos VIP e listas de transmissão.</p>
+            <div class="text-[11px] text-slate-400">Instância pronta</div>
+          </div>
+
+          <!-- Card Shopee -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl opacity-75">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                <h3 class="text-base font-bold text-white">Shopee</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20 uppercase">Em breve</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">Suporte a links `shope.ee`, conversão com SubID e injeção automática de comissão.</p>
+            <div class="text-[11px] text-amber-400/80">Próxima fase do roadmap</div>
+          </div>
+
+          <!-- Card Amazon -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl opacity-75">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <h3 class="text-base font-bold text-white">Amazon</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">Em breve</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">Resolução de URLs `amzn.to` e injeção de Associate Tag (tag-20) com rastreamento.</p>
+            <div class="text-[11px] text-amber-400/80">Próxima fase do roadmap</div>
+          </div>
+
+          <!-- Card Magalu -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl opacity-75">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                <h3 class="text-base font-bold text-white">Magalu</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20 uppercase">Em breve</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">Integração com Magazine Você e links de parceiro Magalu.</p>
+            <div class="text-[11px] text-amber-400/80">Próxima fase do roadmap</div>
+          </div>
+
+          <!-- Card Shein -->
+          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl opacity-75">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-pink-500"></span>
+                <h3 class="text-base font-bold text-white">Shein</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-pink-500/10 text-pink-300 border border-pink-500/20 uppercase">Em breve</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">Conversão de links de influenciador e afiliados internacionais Shein.</p>
+            <div class="text-[11px] text-amber-400/80">Próxima fase do roadmap</div>
+          </div>
+
+        </div>
+      </div><!-- /tab-plataformas -->
 
       <!-- TAB 3: FINANCEIRO E CUSTOS OPERACIONAIS -->
       <div id="tab-financeiro" class="tab-content space-y-8">
@@ -239,7 +578,7 @@
           <h3 class="text-sm font-semibold text-white flex items-center gap-2">
             <span>💳</span> Registrar Pagamento Manual / Renovação
           </h3>
-          <p class="text-xs text-slate-400">Utilize este formulário em caso de falha em gateways ou renovações diretas por PIX/Transferência.</p>
+          <p class="text-xs text-slate-400">Utilize este formulário em caso de pagamento direto por PIX, transferência ou dinheiro.</p>
 
           <form id="form-manual-payment" onsubmit="handleManualPayment(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2">
             <div>
@@ -264,14 +603,14 @@
           </form>
         </section>
 
-        <!-- LANÇAMENTO DE CUSTOS OPERACIONAIS NAS 7 CATEGORIAS -->
+        <!-- LANÇAMENTO DE CUSTOS OPERACIONAIS -->
         <section class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-              <span>📊</span> Lançamento de Custos Operacionais (Digitados Manualmente em R$)
+              <span>📊</span> Lançamento de Custos Operacionais (em R$)
             </h3>
             <span class="text-[11px] text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-lg border border-amber-400/20 font-medium">
-              Meta SaaS: Manter Custos Fixos entre 30% e 50% do MRR
+              Meta: Margem Líquida acima de 60%
             </span>
           </div>
 
@@ -293,7 +632,7 @@
               <input type="text" id="cost-description" required placeholder="Ex: Servidor DB Render" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Valor do Custo em R$ (Manual)</label>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Valor em R$</label>
               <input type="number" step="0.01" min="0" id="cost-amount" required placeholder="150.00" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 font-mono">
             </div>
             <div class="flex items-end">
@@ -305,7 +644,7 @@
 
           <!-- LISTA DE CUSTOS LANÇADOS -->
           <div class="pt-4 border-t border-white/5">
-            <h4 class="text-xs font-semibold text-slate-300 mb-3 uppercase tracking-wider">Histórico de Custos Lançados</h4>
+            <h4 class="text-xs font-semibold text-slate-300 mb-3 uppercase tracking-wider">Histórico de Custos Lançados do Mês</h4>
             <div id="costs-list-container" class="text-xs text-slate-500">
               Nenhum custo lançado para o período atual.
             </div>
@@ -313,9 +652,101 @@
         </section>
       </div><!-- /tab-financeiro -->
 
-      <!-- RODAPÉ DO PAINEL -->
+      <!-- TAB 4: RECORRÊNCIA E ASSINATURAS -->
+      <div id="tab-recorrencia" class="tab-content space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-white tracking-tight">Assinaturas e Recorrência</h2>
+          <p class="text-xs text-slate-400 mt-1">Gestão da retenção, renovações e ciclo de vida das assinaturas.</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl space-y-4">
+          <h3 class="text-sm font-semibold text-white">Status de Pagamento dos Clientes</h3>
+          <p class="text-xs text-slate-400">Os clientes com pagamento Ativo têm acesso imediato ao robô gerador e injeção automática de tags.</p>
+          <div id="recurrence-summary" class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs text-slate-300">
+            Todos os clientes ativos estão com o acesso liberado conforme o período contratado.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PROJEÇÕES E MÉTRICAS -->
+      <div id="tab-projecoes" class="tab-content space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-white tracking-tight">Projeções e Métricas</h2>
+          <p class="text-xs text-slate-400 mt-1">Estimativa de faturamento recorrente e expansão da base de usuários.</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+              <span class="text-xs text-slate-400 block">Ticket Médio Estimado</span>
+              <span class="text-xl font-bold text-white mt-1 block">R$ 97,00/mês</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+              <span class="text-xs text-slate-400 block">Capacidade Operacional</span>
+              <span class="text-xl font-bold text-emerald-400 mt-1 block">10.000 clientes</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+              <span class="text-xs text-slate-400 block">Disponibilidade</span>
+              <span class="text-xl font-bold text-amber-400 mt-1 block">99.9% Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: OPERACIONAL -->
+      <div id="tab-operacional" class="tab-content space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-white tracking-tight">Operacional e Integrações</h2>
+          <p class="text-xs text-slate-400 mt-1">Status dos conectores e serviços de extração em tempo real.</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl space-y-3 text-xs">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <span class="text-white font-medium">Mercado Livre (Extrator + Redirecionador Meli.la)</span>
+            <span id="operational-mercado-livre-status" class="text-slate-400 font-semibold">● Sem verificação</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <span class="text-white font-medium">Telegram Bot API (Disparo de Mensagens)</span>
+            <span class="text-slate-400 font-semibold">● Não monitorado</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <span class="text-white font-medium">Banco SQLite Local com Criptografia de CPF</span>
+            <span class="text-emerald-400 font-semibold">● Protegido (AES-256)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: LOGS E AUDITORIA -->
+      <div id="tab-logs" class="tab-content space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-white tracking-tight">Logs e Auditoria de Segurança</h2>
+          <p class="text-xs text-slate-400 mt-1">Registro imutável de criação de usuários e alterações de dados conforme LGPD.</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl">
+          <p class="text-xs text-slate-400">
+            Todas as operações administrativas são gravadas na tabela <code>audit_events</code> com hash de integridade e timestamp UTC.
+          </p>
+          <div class="mt-5 overflow-x-auto border-t border-white/[0.06] pt-5">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-white/[0.06] text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                  <th class="px-3 py-3">Data</th>
+                  <th class="px-3 py-3">Hora</th>
+                  <th class="px-3 py-3">Origem</th>
+                  <th class="px-3 py-3">Evento</th>
+                  <th class="px-3 py-3">Detalhe</th>
+                </tr>
+              </thead>
+              <tbody id="technical-events-body" class="divide-y divide-white/[0.04] text-slate-300">
+                <tr>
+                  <td colspan="5" class="px-3 py-8 text-center text-slate-500">Carregando eventos técnicos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RODAPÉ DO SISTEMA -->
       <footer class="text-center py-6 border-t border-white/[0.06] text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>KOPI · Painel Administrativo Oficial</span>
+        <span>Kopi · Painel Administrativo Oficial</span>
         <span>Banco de Dados SQLite Integrado · v2.0</span>
       </footer>
 
@@ -329,7 +760,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div>
           <h3 class="text-lg font-bold text-white tracking-tight">Cadastrar Novo Cliente</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Preencha os dados cadastrais solicitados. A senha inicial será `KOPI2026@`.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Preencha os dados cadastrais solicitados. A senha inicial será <code class="text-amber-400 font-mono">KOPI2026@</code>.</p>
         </div>
         <button onclick="closeClientModal()" class="text-slate-400 hover:text-white p-1 text-xl font-bold cursor-pointer">&times;</button>
       </div>
@@ -355,8 +786,8 @@
           <div>
             <label class="block font-medium text-slate-300 mb-1">Status de Pagamento *</label>
             <select id="modal-payment-status" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400">
+              <option value="inativo" selected>Inativo (aguardando pagamento)</option>
               <option value="ativo">Ativo</option>
-              <option value="inativo">Inativo</option>
             </select>
           </div>
         </div>
@@ -372,7 +803,7 @@
         </div>
 
         <div class="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-[11px] text-amber-300/90 leading-relaxed">
-          🔑 <strong>Senha Padrão:</strong> `KOPI2026@`. O cliente será obrigado a trocar de senha no seu primeiro acesso.
+          🔑 <strong>Senha Padrão:</strong> <code class="font-mono font-bold">KOPI2026@</code>. O cliente será obrigado a trocar de senha no seu primeiro acesso.
         </div>
 
         <div class="flex items-center justify-end gap-3 pt-2">
@@ -383,7 +814,41 @@
     </div>
   </div>
 
-  <!-- SCRIPT DE LÓGICA E TEMPO REAL DO PAINEL -->
+  <!-- MODAL POP-UP PARA GERENCIAR CLIENTE EXISTENTE -->
+  <div id="manage-client-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-slate-900 border border-white/10 rounded-2xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-bold text-white tracking-tight">Gerenciar Cliente</h3>
+          <p class="text-xs text-slate-400 mt-0.5" id="manage-client-identity">—</p>
+        </div>
+        <button onclick="closeManageModal()" class="text-slate-400 hover:text-white p-1 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <form id="form-manage-client" onsubmit="handleManageClient(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="manage-client-id">
+        <div>
+          <label class="block font-medium text-slate-300 mb-1">Data de Vencimento do Plano *</label>
+          <input type="date" id="manage-client-valid-until" required class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-300 mb-1">Status do Cadastro *</label>
+          <select id="manage-client-status" class="w-full bg-slate-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400">
+            <option value="ACTIVE">Ativo (permite login)</option>
+            <option value="SUSPENDED">Inativo (bloqueia login)</option>
+          </select>
+          <p class="text-[11px] text-slate-500 mt-1.5">Independente do status de pagamento — bloqueia o acesso mesmo com pagamento em dia.</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeManageModal()" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-colors cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl transition-colors cursor-pointer">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE LÓGICA, TEMPO REAL E CONEXÃO COM O BACKEND -->
   <script>
     // Relógio Digital 24h e Saudação Dinâmica em Português
     function updateClockAndGreeting() {
@@ -405,28 +870,34 @@
       const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
       const dateEl = document.getElementById('current-date');
       if (dateEl) dateEl.textContent = now.toLocaleDateString('pt-BR', options).toUpperCase();
+
+      const monthEl = document.getElementById('current-month-badge');
+      if (monthEl) {
+        const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        monthEl.textContent = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+      }
     }
 
     setInterval(updateClockAndGreeting, 1000);
     updateClockAndGreeting();
 
-    // Navegação de Abas do Admin
+    // Navegação entre Abas do Painel
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       const target = document.getElementById('tab-' + tabId);
       if (target) target.classList.add('active');
 
       document.querySelectorAll('aside nav button').forEach(btn => {
-        btn.className = "w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all cursor-pointer";
+        btn.className = "w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/[0.03] transition-all group cursor-pointer";
       });
 
       const activeBtn = document.getElementById('nav-' + tabId);
       if (activeBtn) {
-        activeBtn.className = "w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400/10 text-amber-400 border border-amber-400/20 font-medium transition-all cursor-pointer";
+        activeBtn.className = "w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400/10 text-amber-400 border border-amber-400/20 font-medium transition-all group cursor-pointer";
       }
     }
 
-    // Controle do Modal de Cadastro de Cliente
+    // Modal de Cadastro de Cliente
     function openClientModal() {
       const today = new Date().toISOString().split('T')[0];
       const nextMonth = new Date();
@@ -442,320 +913,445 @@
       document.getElementById('client-modal').classList.add('hidden');
     }
 
-    // Envio do Formulário de Cadastro do Cliente
+    function openManageModal(clientId) {
+      const client = (window.__adminClients || []).find(c => c.id === clientId);
+      if (!client) return;
+      document.getElementById('manage-client-id').value = client.id;
+      document.getElementById('manage-client-identity').textContent = `${client.full_name} · ${client.email}`;
+      document.getElementById('manage-client-valid-until').value = client.access_valid_until || '';
+      document.getElementById('manage-client-status').value = client.status === 'SUSPENDED' ? 'SUSPENDED' : 'ACTIVE';
+      document.getElementById('manage-client-modal').classList.remove('hidden');
+    }
+
+    function closeManageModal() {
+      document.getElementById('manage-client-modal').classList.add('hidden');
+    }
+
+    async function handleManageClient(e) {
+      e.preventDefault();
+      const payload = new URLSearchParams({
+        csrf: getCookie('csrf') || '',
+        user_id: document.getElementById('manage-client-id').value,
+        access_valid_until: document.getElementById('manage-client-valid-until').value,
+        status: document.getElementById('manage-client-status').value,
+      });
+
+      try {
+        const response = await fetch('/api/admin/update-client', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: payload.toString(),
+          credentials: 'same-origin',
+        });
+        const data = await response.json();
+        if (!response.ok || data.error) throw new Error(data.error || 'Erro ao atualizar cliente.');
+
+        closeManageModal();
+        loadAdminData();
+      } catch (error) {
+        alert(error.message || 'Não foi possível atualizar o cliente.');
+      }
+    }
+
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+      return '';
+    }
+
+    function formatCurrency(value) {
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function validHttpUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function renderOfferPreview(data) {
+      const product = data.product;
+      const promotion = data.promotion || {};
+      const imageUrl = validHttpUrl(product.image_url);
+      const affiliateUrl = validHttpUrl(product.affiliate_url);
+
+      document.getElementById('offer-preview-image').src = imageUrl;
+      document.getElementById('offer-preview-image').alt = product.title;
+      document.getElementById('offer-preview-marketplace').textContent = 'Mercado Livre';
+      document.getElementById('offer-preview-title').textContent = product.title;
+      document.getElementById('offer-preview-current-price').textContent = formatCurrency(product.current_price);
+      document.getElementById('offer-preview-original-price').textContent = product.original_price ? formatCurrency(product.original_price) : '';
+      document.getElementById('offer-preview-discount').textContent = promotion.discount_percentage ? `${promotion.discount_percentage.toLocaleString('pt-BR')}% OFF` : '';
+      document.getElementById('offer-preview-savings').textContent = promotion.savings_amount ? `Economia de ${formatCurrency(promotion.savings_amount)}` : '';
+      const link = document.getElementById('offer-preview-link');
+      link.href = affiliateUrl;
+      link.textContent = affiliateUrl;
+      document.getElementById('offer-preview-copy').textContent = data.publication.text;
+      document.getElementById('offer-preview').classList.remove('hidden');
+    }
+
+    document.getElementById('offer-generator-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById('offer-submit-button');
+      const error = document.getElementById('offer-error');
+      button.disabled = true;
+      button.textContent = 'Gerando...';
+      error.classList.add('hidden');
+
+      try {
+        const formData = new FormData(form);
+        const body = new URLSearchParams();
+        for (const [key, value] of formData.entries()) body.append(key, value);
+
+        const response = await fetch('/api/offer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+          credentials: 'same-origin',
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Não foi possível gerar a oferta.');
+        renderOfferPreview(data);
+      } catch (requestError) {
+        error.textContent = requestError.message;
+        error.classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Processar Oferta →';
+      }
+    });
+
+    // Carregar Lista Real de Clientes e Financeiro do Banco
+    async function loadAdminData() {
+      try {
+        const response = await fetch('/api/admin/clients', {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          credentials: 'same-origin',
+        });
+
+        if (!response.ok) return;
+        const data = await response.json();
+        const clients = data.clients || [];
+        window.__adminClients = clients;
+        const financials = data.financials || {};
+
+        // Atualizar KPIs Reais
+        const activeClients = clients.filter(c => c.payment_status === 'ACTIVE').length;
+        const totalClients = clients.length;
+        
+        document.getElementById('kpi-active-clients').textContent = activeClients;
+        document.getElementById('kpi-total-clients-sub').textContent = `${totalClients} cadastrados`;
+        document.getElementById('chart-total-clients').textContent = totalClients;
+        document.getElementById('dash-active-count').textContent = activeClients;
+        document.getElementById('dash-pending-count').textContent = totalClients - activeClients;
+        document.getElementById('count-inactive-clients').textContent = totalClients - activeClients;
+
+        const gross = financials.gross_revenue || 0;
+        const costs = financials.total_costs || 0;
+        const net = financials.net_profit || (gross - costs);
+
+        document.getElementById('kpi-gross-revenue').textContent = `R$ ${gross.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+        document.getElementById('kpi-total-costs').textContent = `R$ ${costs.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+        document.getElementById('kpi-net-profit').textContent = `R$ ${net.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+        document.getElementById('chart-revenue-text').innerHTML = `R$ ${gross.toLocaleString('pt-BR', {minimumFractionDigits: 2})} <span class="text-slate-400 font-normal">este mês</span>`;
+        document.getElementById('dash-revenue-projection').textContent = `R$ ${gross.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+
+        // Renderizar Tabela de Clientes
+        const tbody = document.getElementById('clients-table-body');
+        const dashTbody = document.getElementById('dashboard-recent-clients-body');
+        const paymentSelect = document.getElementById('payment-client-select');
+
+        if (paymentSelect) {
+          paymentSelect.innerHTML = '<option value="">Selecione o Cliente</option>' + 
+            clients.map(c => `<option value="${c.id}">${c.full_name} (${c.email})</option>`).join('');
+        }
+
+        if (clients.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">Nenhum cliente cadastrado ainda. Use o botão acima para adicionar o primeiro.</td></tr>';
+          dashTbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">Nenhum cliente cadastrado no banco.</td></tr>';
+          return;
+        }
+
+        const rowsHtml = clients.map(c => {
+          const initials = c.full_name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+          const isActive = c.payment_status === 'ACTIVE';
+          const statusBadge = isActive 
+            ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Ativo</span>'
+            : '<span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Pendente</span>';
+          
+          return `
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-3.5 px-4 font-medium text-white flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-[10px]">${initials}</span>
+                ${c.full_name}
+              </td>
+              <td class="py-3.5 px-4 text-slate-300 font-mono text-[11px]">${c.email}</td>
+              <td class="py-3.5 px-4 text-slate-400">${c.account_type === 'ADMINISTRATOR' ? 'Administrador' : 'Cliente'}</td>
+              <td class="py-3.5 px-4">${statusBadge}</td>
+              <td class="py-3.5 px-4 text-slate-300">${c.access_valid_from || '-'}</td>
+              <td class="py-3.5 px-4 text-slate-300">${c.access_valid_until || '-'}</td>
+              <td class="py-3.5 px-4 text-right">
+                <button onclick="openManageModal(${c.id})" class="text-slate-400 hover:text-white text-xs underline cursor-pointer">Gerenciar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.innerHTML = rowsHtml;
+
+        const dashRowsHtml = clients.slice(0, 5).map(c => {
+          const initials = c.full_name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+          const isActive = c.payment_status === 'ACTIVE';
+          const statusBadge = isActive 
+            ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Ativo</span>'
+            : '<span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Pendente</span>';
+          
+          return `
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-3.5 px-4 font-medium text-white flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-[10px]">${initials}</span>
+                ${c.full_name}
+              </td>
+              <td class="py-3.5 px-4">${statusBadge}</td>
+              <td class="py-3.5 px-4 text-slate-400">${c.account_type === 'ADMINISTRATOR' ? 'Administrador' : 'Cliente'}</td>
+              <td class="py-3.5 px-4 text-slate-300">${c.access_valid_from || '-'}</td>
+              <td class="py-3.5 px-4 text-slate-300">${c.access_valid_until || '-'}</td>
+              <td class="py-3.5 px-4 text-right">
+                <button onclick="switchTab('clientes')" class="text-slate-400 hover:text-white text-xs underline cursor-pointer">Ver Detalhes</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        dashTbody.innerHTML = dashRowsHtml;
+
+        // Renderizar Custos
+        const costsContainer = document.getElementById('costs-list-container');
+        if (costsContainer && financials.costs_list && financials.costs_list.length > 0) {
+          costsContainer.innerHTML = `
+            <div class="space-y-2">
+              ${financials.costs_list.map(cost => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                  <div>
+                    <span class="text-white font-medium block">${cost.description}</span>
+                    <span class="text-[10px] text-slate-400">${cost.category}</span>
+                  </div>
+                  <span class="text-red-400 font-mono font-bold">- R$ ${parseFloat(cost.amount_brl).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (costsContainer) {
+          costsContainer.innerHTML = 'Nenhum custo lançado para o período atual.';
+        }
+
+      } catch (e) {
+        console.error('Erro ao carregar dados do admin:', e);
+      }
+    }
+
+    window.refreshAdminClients = loadAdminData;
+    loadAdminData();
+
+    async function loadPlatformHealth() {
+      const badge = document.getElementById('platform-mercado-livre-badge');
+      const cardBadge = document.getElementById('platform-mercado-livre-card-badge');
+      const dot = document.getElementById('platform-mercado-livre-dot');
+      const detail = document.getElementById('platform-mercado-livre-detail');
+
+      try {
+        const response = await fetch('/api/admin/platform-health', {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          credentials: 'same-origin',
+        });
+        if (!response.ok) return;
+        const health = (await response.json()).platforms?.mercado_livre;
+        if (!health) return;
+
+        const offline = health.status === 'OFFLINE';
+        const label = offline ? 'Fora do ar' : 'Ativo';
+        badge.textContent = label;
+        cardBadge.textContent = label;
+        dot.className = `w-2.5 h-2.5 rounded-full inline-block ${offline ? 'bg-red-500' : 'bg-emerald-400'}`;
+        cardBadge.className = `px-2.5 py-1 rounded-full text-[10px] font-bold border uppercase ${offline ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'}`;
+        detail.textContent = offline
+          ? `Última falha: ${health.last_error || 'erro não informado'}`
+          : 'Motor de extração operacional';
+        detail.className = `text-[11px] flex items-center gap-1.5 font-medium ${offline ? 'text-red-400' : 'text-emerald-400'}`;
+        const operationalStatus = document.getElementById('operational-mercado-livre-status');
+        operationalStatus.textContent = offline ? '● Fora do ar' : '● Operacional';
+        operationalStatus.className = `font-semibold ${offline ? 'text-red-400' : 'text-emerald-400'}`;
+      } catch (error) {
+        console.error('Erro ao carregar a saúde das plataformas:', error);
+      }
+    }
+
+    loadPlatformHealth();
+
+    function formatTechnicalTimestamp(value) {
+      const timestamp = new Date(value);
+      return {
+        date: timestamp.toLocaleDateString('pt-BR'),
+        time: timestamp.toLocaleTimeString('pt-BR', { hour12: false }),
+      };
+    }
+
+    async function loadTechnicalEvents() {
+      const body = document.getElementById('technical-events-body');
+      try {
+        const response = await fetch('/api/admin/technical-events', {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          credentials: 'same-origin',
+        });
+        if (!response.ok) throw new Error('Não foi possível carregar os eventos técnicos.');
+        const events = (await response.json()).events || [];
+        body.replaceChildren();
+        if (!events.length) {
+          const row = document.createElement('tr');
+          const cell = document.createElement('td');
+          cell.colSpan = 5;
+          cell.className = 'px-3 py-8 text-center text-slate-500';
+          cell.textContent = 'Nenhuma falha ou recuperação técnica registrada.';
+          row.append(cell);
+          body.append(row);
+          return;
+        }
+        events.forEach((event) => {
+          const row = document.createElement('tr');
+          const timestamp = formatTechnicalTimestamp(event.occurred_at);
+          const values = [
+            timestamp.date,
+            timestamp.time,
+            event.platform === 'mercado_livre' ? 'Mercado Livre' : event.platform,
+            event.event_type === 'FAILURE' ? 'Falha' : 'Recuperado',
+            event.message,
+          ];
+          values.forEach((value, index) => {
+            const cell = document.createElement('td');
+            cell.className = `px-3 py-3 ${index === 3 ? (event.event_type === 'FAILURE' ? 'font-semibold text-red-400' : 'font-semibold text-emerald-400') : ''}`;
+            cell.textContent = value;
+            row.append(cell);
+          });
+          body.append(row);
+        });
+      } catch (error) {
+        body.replaceChildren();
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 5;
+        cell.className = 'px-3 py-8 text-center text-red-400';
+        cell.textContent = error.message;
+        row.append(cell);
+        body.append(row);
+      }
+    }
+
+    loadTechnicalEvents();
+
+    // Envio do Formulário de Cadastro do Cliente Conectado ao Banco
     async function handleCreateClient(e) {
       e.preventDefault();
-      alert('Cliente cadastrado no banco com sucesso com a senha inicial KOPI2026@!');
-      closeClientModal();
+
+      const form = e.currentTarget;
+      const payload = new URLSearchParams({
+        csrf: getCookie('csrf') || '',
+        full_name: document.getElementById('modal-fullname').value.trim(),
+        cpf: document.getElementById('modal-cpf').value.replace(/\D/g, ''),
+        email: document.getElementById('modal-email').value.trim(),
+        birth_date: document.getElementById('modal-birthdate').value,
+        payment_status: document.getElementById('modal-payment-status').value,
+        access_valid_from: document.getElementById('modal-valid-from').value,
+        access_valid_until: document.getElementById('modal-valid-until').value,
+      });
+
+      try {
+        const response = await fetch('/api/admin/create-client', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: payload.toString(),
+          credentials: 'same-origin',
+        });
+
+        const data = await response.json();
+        if (!response.ok || data.error) {
+          throw new Error(data.error || 'Erro ao cadastrar cliente.');
+        }
+
+        form.reset();
+        closeClientModal();
+        alert('Cliente cadastrado no banco com sucesso com a senha inicial KOPI2026@!');
+        loadAdminData();
+      } catch (error) {
+        alert(error.message || 'Não foi possível cadastrar o cliente.');
+      }
     }
 
-    // Pagamento Manual
-    function handleManualPayment(e) {
+    // Registrar Pagamento Manual Conectado ao Backend
+    async function handleManualPayment(e) {
       e.preventDefault();
-      alert('Pagamento manual registrado com sucesso!');
+      const payload = new URLSearchParams({
+        csrf: getCookie('csrf') || '',
+        user_id: document.getElementById('payment-client-select').value,
+        amount_brl: document.getElementById('payment-amount').value,
+        period_reference: document.getElementById('payment-ref-month').value.trim(),
+      });
+
+      try {
+        const response = await fetch('/api/admin/manual-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: payload.toString(),
+          credentials: 'same-origin',
+        });
+
+        const data = await response.json();
+        if (!response.ok || data.error) throw new Error(data.error || 'Erro ao registrar pagamento.');
+
+        alert('Pagamento manual registrado com sucesso no banco!');
+        document.getElementById('payment-amount').value = '';
+        loadAdminData();
+      } catch (err) {
+        alert(err.message || 'Erro ao processar pagamento.');
+      }
     }
 
-    // Lançamento de Custos Operacionais
-    function handleOperationalCost(e) {
+    // Registrar Custo Operacional Conectado ao Backend
+    async function handleOperationalCost(e) {
       e.preventDefault();
-      alert('Custo operacional lançado com sucesso em R$!');
+      const payload = new URLSearchParams({
+        csrf: getCookie('csrf') || '',
+        category: document.getElementById('cost-category-select').value,
+        description: document.getElementById('cost-description').value.trim(),
+        amount_brl: document.getElementById('cost-amount').value,
+      });
+
+      try {
+        const response = await fetch('/api/admin/operational-cost', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: payload.toString(),
+          credentials: 'same-origin',
+        });
+
+        const data = await response.json();
+        if (!response.ok || data.error) throw new Error(data.error || 'Erro ao registrar custo.');
+
+        alert('Custo operacional lançado com sucesso em R$!');
+        document.getElementById('cost-description').value = '';
+        document.getElementById('cost-amount').value = '';
+        loadAdminData();
+      } catch (err) {
+        alert(err.message || 'Erro ao lançar custo.');
+      }
     }
   </script>
-</body>
-</html>
-      <div class="p-4 border-t border-white/[0.06] bg-slate-950/40">
-        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-          <div class="w-8 h-8 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center font-bold text-amber-400 text-xs">
-            R
-          </div>
-          <div class="overflow-hidden flex-1">
-            <div class="text-xs font-semibold text-white truncate">Robson Flores</div>
-            <div class="text-[10px] text-emerald-400 flex items-center gap-1 mt-0.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              Administrador
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="flex-1 overflow-y-auto relative z-10 p-8 space-y-8">
-      
-      <!-- Topo / Header da Página -->
-      <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.06] pb-6">
-        <div>
-          <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1 font-semibold">Segunda-feira, 07 Set 2026</div>
-          <h1 class="text-2xl font-bold tracking-tight text-white">Visão geral</h1>
-          <p class="text-sm text-slate-400 mt-0.5">Bom dia, Robson. Aqui está a saúde da sua operação.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Sistema online · Dados atualizados há 4 min
-          </span>
-        </div>
-      </header>
-
-      <!-- GERADOR DE OFERTAS (Widget de Destaque) -->
-      <section class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl relative overflow-hidden">
-        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Gerador de Ofertas</div>
-        <h2 class="text-base font-semibold text-white mb-1">Transforme um link em uma oferta pronta</h2>
-        <p class="text-xs text-slate-400 mb-4">Cole um link individual do Mercado Livre para buscar os dados reais do produto.</p>
-        
-        <div class="flex flex-col sm:flex-row gap-3 max-w-2xl">
-          <div class="flex-1 relative">
-            <input type="text" value="https://meli.la/2o4H9EN" class="w-full bg-slate-950/60 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400/50 transition-colors font-mono">
-          </div>
-          <button class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl text-xs transition-all shadow-lg shadow-amber-400/10 flex items-center justify-center gap-2">
-            Processar
-          </button>
-        </div>
-      </section>
-
-      <!-- SEÇÃO: RESUMO DO MÊS (INDICADORES PRINCIPAIS) -->
-      <section class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Resumo do mês</span>
-            <h2 class="text-lg font-bold text-white tracking-tight">Indicadores principais</h2>
-          </div>
-          <div class="px-3 py-1 rounded-xl bg-slate-900 border border-white/10 text-xs font-medium text-slate-300 flex items-center gap-2">
-            Setembro 2026
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </div>
-
-        <!-- GRID DE KPI CARDS -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Clientes ativos</div>
-            <div class="text-3xl font-extrabold text-white mt-2">248</div>
-            <div class="text-xs text-emerald-400 mt-2 font-medium">+8,4% no mês</div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Receita do mês</div>
-            <div class="text-3xl font-extrabold text-white mt-2">R$ 42.860</div>
-            <div class="text-xs text-emerald-400 mt-2 font-medium">+12,6% vs. anterior</div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">MRR</div>
-            <div class="text-3xl font-extrabold text-white mt-2">R$ 38.420</div>
-            <div class="text-xs text-slate-400 mt-2">Base recorrente atual</div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Churn</div>
-            <div class="text-3xl font-extrabold text-white mt-2">2,8%</div>
-            <div class="text-xs text-emerald-400 mt-2 font-medium">-0,6 p.p. no mês</div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl hover:border-amber-400/40 transition-all duration-300">
-            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Recorrência</div>
-            <div class="text-3xl font-extrabold text-white mt-2">86,4%</div>
-            <div class="text-xs text-emerald-400 mt-2 font-medium">+3,1 p.p. no mês</div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SEÇÃO GRÁFICOS E AÇÃO ANTECIPADA -->
-      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Crescimento de Clientes -->
-        <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <h2 class="text-base font-semibold text-white">Crescimento de clientes</h2>
-              <span class="text-xs font-bold text-white">248 <span class="text-slate-400 font-normal">clientes</span></span>
-            </div>
-            <p class="text-xs text-slate-400 mb-6">Base ativa nos últimos 12 meses</p>
-          </div>
-          <!-- Mock visual de gráfico de barras minimalista -->
-          <div class="h-40 flex items-end justify-between gap-2 pt-4 border-b border-white/[0.06] pb-2">
-            <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[40%] transition-all"></div>
-            <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[50%] transition-all"></div>
-            <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[55%] transition-all"></div>
-            <div class="w-full bg-blue-500/20 hover:bg-blue-500/40 rounded-t-md h-[60%] transition-all"></div>
-            <div class="w-full bg-blue-500/30 hover:bg-blue-500/50 rounded-t-md h-[65%] transition-all"></div>
-            <div class="w-full bg-blue-500/30 hover:bg-blue-500/50 rounded-t-md h-[70%] transition-all"></div>
-            <div class="w-full bg-blue-500/40 hover:bg-blue-500/60 rounded-t-md h-[75%] transition-all"></div>
-            <div class="w-full bg-blue-500/50 hover:bg-blue-500/70 rounded-t-md h-[80%] transition-all"></div>
-            <div class="w-full bg-blue-500/60 hover:bg-blue-500/80 rounded-t-md h-[85%] transition-all"></div>
-            <div class="w-full bg-blue-500/70 hover:bg-blue-500/90 rounded-t-md h-[90%] transition-all"></div>
-            <div class="w-full bg-blue-500/80 hover:bg-blue-500 rounded-t-md h-[95%] transition-all"></div>
-            <div class="w-full bg-amber-400 rounded-t-md h-[100%] shadow-lg shadow-amber-400/20"></div>
-          </div>
-          <div class="flex justify-between text-[10px] text-slate-500 pt-2 font-mono">
-            <span>Out</span><span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span>
-          </div>
-        </div>
-
-        <!-- Receita Mensal -->
-        <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <h2 class="text-base font-semibold text-white">Receita mensal</h2>
-              <span class="text-xs font-bold text-white">R$ 42,8k <span class="text-slate-400 font-normal">este mês</span></span>
-            </div>
-            <p class="text-xs text-slate-400 mb-6">Receita bruta por mês</p>
-          </div>
-          <div class="h-40 flex items-center justify-center relative border border-dashed border-white/10 rounded-xl bg-slate-950/20">
-            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-blue-600/20 to-transparent rounded-b-xl"></div>
-            <svg class="w-full h-full text-blue-500/60 px-2" viewBox="0 0 100 40" preserveAspectRatio="none">
-              <path d="M0,35 Q20,25 40,30 T80,10 T100,5" fill="none" stroke="currentColor" stroke-width="2"/>
-            </svg>
-            <div class="absolute right-6 top-10 w-2.5 h-2.5 rounded-full bg-amber-400 shadow-lg shadow-amber-400/50 animate-ping"></div>
-          </div>
-          <div class="flex justify-between text-[10px] text-slate-500 pt-2 font-mono">
-            <span>Out</span><span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span>
-          </div>
-        </div>
-
-        <!-- Risco de Churn & Próximos Movimentos -->
-        <div class="space-y-6 flex flex-col justify-between">
-          
-          <!-- Risco de Churn -->
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl flex flex-col justify-between flex-1">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase font-bold text-amber-400 tracking-wider">Ação antecipada</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">12 CLIENTES</span>
-              </div>
-              <h3 class="text-sm font-semibold text-white mb-3">Risco de Churn</h3>
-              <div class="space-y-2 text-xs">
-                <div class="flex justify-between p-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                  <span class="text-slate-300">Não acessam há 14+ dias</span>
-                  <span class="font-bold text-white">7</span>
-                </div>
-                <div class="flex justify-between p-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                  <span class="text-slate-300">Não geraram links este mês</span>
-                  <span class="font-bold text-white">3</span>
-                </div>
-                <div class="flex justify-between p-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                  <span class="text-slate-300">Sem vendas recentes</span>
-                  <span class="font-bold text-white">2</span>
-                </div>
-              </div>
-            </div>
-            <button class="w-full mt-4 py-2 px-3 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 text-amber-400 border border-amber-400/20 font-semibold text-xs transition-all">
-              Ver clientes em risco
-            </button>
-          </div>
-
-          <!-- Próximos Movimentos -->
-          <div class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-5 shadow-2xl">
-            <div class="text-xs font-semibold text-white mb-3">Próximos movimentos</div>
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-                <div class="text-xs font-bold text-emerald-400">214</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">Renovados</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-                <div class="text-xs font-bold text-amber-400">9</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">Inadimplentes</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
-                <div class="text-xs font-bold text-blue-400">R$ 46,9k</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">Esperado Out</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- TABELA OPERACIONAL DE CLIENTES RECENTES -->
-      <section class="rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-white/[0.08] p-6 shadow-2xl">
-        <div class="flex items-center justify-between mb-6">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Base de Clientes</span>
-            <h2 class="text-base font-semibold text-white">Clientes recentes</h2>
-          </div>
-          <a href="#" class="text-xs font-medium text-amber-400 hover:underline">Ver todos</a>
-        </div>
-        
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-white/[0.06] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                <th class="pb-3 px-4">Cliente</th>
-                <th class="pb-3 px-4">Status</th>
-                <th class="pb-3 px-4">Último Pagamento</th>
-                <th class="pb-3 px-4">Próxima Renovação</th>
-                <th class="pb-3 px-4">Permanência</th>
-                <th class="pb-3 px-4 text-right">Receita Gerada</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/[0.04] text-xs">
-              
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-3.5 px-4 font-medium text-white flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-[10px]">AM</span>
-                  Ana Paula Martins
-                </td>
-                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Ativo</span></td>
-                <td class="py-3.5 px-4 text-slate-300">05 set 2026</td>
-                <td class="py-3.5 px-4 text-slate-300">05 out 2026</td>
-                <td class="py-3.5 px-4 text-slate-400">14 meses</td>
-                <td class="py-3.5 px-4 text-right font-medium text-white">R$ 1.680</td>
-              </tr>
-
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-3.5 px-4 font-medium text-white flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-[10px]">CH</span>
-                  Carlos Henrique
-                </td>
-                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Em risco</span></td>
-                <td class="py-3.5 px-4 text-slate-300">28 ago 2026</td>
-                <td class="py-3.5 px-4 text-slate-300">28 set 2026</td>
-                <td class="py-3.5 px-4 text-slate-400">8 meses</td>
-                <td class="py-3.5 px-4 text-right font-medium text-white">R$ 960</td>
-              </tr>
-
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-3.5 px-4 font-medium text-white flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-[10px]">MS</span>
-                  Mariana Souza
-                </td>
-                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">Renovado</span></td>
-                <td class="py-3.5 px-4 text-slate-300">01 set 2026</td>
-                <td class="py-3.5 px-4 text-slate-300">01 out 2026</td>
-                <td class="py-3.5 px-4 text-slate-400">21 meses</td>
-                <td class="py-3.5 px-4 text-right font-medium text-white">R$ 2.520</td>
-              </tr>
-
-              <tr class="hover:bg-white/[0.02] transition-colors">
-                <td class="py-3.5 px-4 font-medium text-white flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center font-bold text-[10px]">RO</span>
-                  Rafael Oliveira
-                </td>
-                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-red-500/10 text-red-400 border border-red-500/20">Inadimplente</span></td>
-                <td class="py-3.5 px-4 text-slate-300">02 jul 2026</td>
-                <td class="py-3.5 px-4 text-slate-300">02 ago 2026</td>
-                <td class="py-3.5 px-4 text-slate-400">5 meses</td>
-                <td class="py-3.5 px-4 text-right font-medium text-white">R$ 420</td>
-              </tr>
-
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- RODAPÉ DO SISTEMA -->
-      <footer class="text-center py-6 border-t border-white/[0.06] text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>Kopi · Dados demonstrativos do workspace</span>
-        <span>Integrações conectadas · v1.0.0</span>
-      </footer>
-
-    </main>
-
-  </div>
-
 </body>
 </html>

@@ -2,3 +2,12 @@
 # Preencha com seu identificador conforme o programa de afiliados utilizado.
 affiliate_parameter = "seu_parametro"
 affiliate_code = "seu_codigo"
+
+[gemini]
+# Defina GEMINI_API_KEY no ambiente para habilitar a geração de ganchos por IA.
+# Sem a chave, o sistema usa a copy determinística local.
+model = "gemini-1.5-pro"
+
+# Configure também no ambiente do servidor, nunca no navegador:
+# EVOLUTION_API_URL=https://evolution.seudominio.com
+# EVOLUTION_API_KEY=sua-chave-global-da-evolution

@@ -34,12 +34,12 @@
 
             <!-- Navegação Principal (As 6 Seções + Dashboard) -->
             <nav class="p-4 space-y-1 text-sm">
-                <button onclick="switchSection('dashboard')" id="nav-dashboard" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800/50 transition-all cursor-pointer">
-                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <button onclick="switchSection('dashboard')" id="nav-dashboard" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400 text-neutral-950 font-medium transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-neutral-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
                     <span>Dashboard</span>
                 </button>
-                <button onclick="switchSection('afiliado')" id="nav-afiliado" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400 text-neutral-950 font-medium transition-all cursor-pointer">
-                    <span>🔗</span> 1. Configura Afiliado
+                <button onclick="switchSection('afiliado')" id="nav-afiliado" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800/50 transition-all cursor-pointer">
+                    <span>🛒</span> 1. Mercado Livre
                 </button>
                 <button onclick="switchSection('telegram')" id="nav-telegram" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800/50 transition-all cursor-pointer">
                     <span>🤖</span> 2. Configura Telegram
@@ -72,8 +72,8 @@
             <div class="flex items-center justify-between">
                 <div>
                     <span class="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold block">Conectado como</span>
-                    <span class="text-xs font-semibold text-white truncate block max-w-[140px]">Robson Flores</span>
-                    <span class="text-[10px] text-amber-400/90 font-medium block">Plano Fundador • Ativo</span>
+                    <span class="text-xs font-semibold text-white truncate block max-w-[140px]">{{USER_NAME}}</span>
+                    <span class="text-[10px] text-amber-400/90 font-medium block">Plano Fundador • {{PAYMENT_STATUS}}</span>
                 </div>
                 <!-- Ícone de Saída (Logout) -->
                 <form method="post" action="/logout" class="inline">
@@ -99,7 +99,7 @@
             <div class="flex items-center gap-2 overflow-x-auto scrollbar-none text-xs font-medium py-1">
                 <!-- Dashboard -->
                 <button onclick="switchSection('dashboard')" class="px-3.5 py-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800 transition-all flex items-center gap-2 shrink-0 cursor-pointer">
-                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
                     <span>Dashboard</span>
                 </button>
 
@@ -167,28 +167,77 @@
         <!-- CONTAINER DAS SEÇÕES -->
         <div class="p-6 md:p-10 max-w-4xl w-full mx-auto space-y-8 flex-1">
 
-            <!-- BANNER DESTACADO DE PRESENTE - MEMBRO FUNDADOR -->
-            <div class="p-4 md:p-5 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 rounded-2xl flex items-start gap-4 shadow-lg shadow-amber-500/5">
-                <span class="text-2xl p-2 bg-amber-400/20 rounded-xl shrink-0">🎁</span>
-                <div class="text-xs md:text-sm text-neutral-300 leading-relaxed">
-                    <span class="font-bold text-amber-400 block mb-0.5">Benefício Exclusivo — Membro Fundador</span>
-                    Você que se juntou ao KOPI nesta fase inicial receberá o acesso automático e **100% gratuito** às próximas integrações (Shopee, Amazon, Magalu, Shein, Agendamento 🚀 e Inteligência Artificial) assim que forem lançadas, sem qualquer reajuste na sua assinatura!
+            <!-- DASHBOARD PRINCIPAL -->
+            <div id="sec-dashboard" class="section-panel active space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white tracking-tight">Dashboard de Operações</h2>
+                    <p class="text-neutral-400 text-sm mt-1">Acompanhe suas estatísticas de uso e integrações do KOPI.</p>
+                </div>
+
+                <!-- CARD: OFERTAS GERADAS & RESUMO -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Métricas de Uso</span>
+                            <span class="w-8 h-8 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center font-bold text-sm">⚡</span>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-xs text-neutral-400 font-medium block">Ofertas Geradas =</span>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-amber-400 mt-1">{{OFFERS_COUNT}}</div>
+                        </div>
+                        <div class="text-[11px] text-emerald-400 mt-3 flex items-center gap-1.5 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Links processados e salvos no banco de dados
+                        </div>
+                    </div>
+
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Acesso Rápido</span>
+                            <h3 class="text-base font-bold text-white mt-1">Mercado Livre</h3>
+                            <p class="text-xs text-neutral-400 mt-1">Gere novas ofertas com tag automática ou configure suas credenciais de afiliado.</p>
+                        </div>
+                        <div class="pt-4 flex gap-2">
+                            <button onclick="switchSection('afiliado')" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold rounded-xl text-xs transition-colors cursor-pointer">
+                                Ir para Mercado Livre →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BANNER DESTACADO DE PRESENTE - MEMBRO FUNDADOR (DENTRO DO DASHBOARD) -->
+                <div class="p-4 md:p-5 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 rounded-2xl flex items-start gap-4 shadow-lg shadow-amber-500/5">
+                    <span class="text-2xl p-2 bg-amber-400/20 rounded-xl shrink-0">🎁</span>
+                    <div class="text-xs md:text-sm text-neutral-300 leading-relaxed">
+                        <span class="font-bold text-amber-400 block mb-0.5">Benefício Exclusivo — Membro Fundador</span>
+                        Você que se juntou ao KOPI nesta fase inicial receberá o acesso automático e **100% gratuito** às próximas integrações (Shopee, Amazon, Magalu, Shein, Agendamento 🚀 e Inteligência Artificial) assim que forem lançadas, sem qualquer reajuste na sua assinatura!
+                    </div>
                 </div>
             </div>
 
-            <!-- DASHBOARD PRINCIPAL -->
-            <div id="sec-dashboard" class="section-panel space-y-6">
+            <div id="whatsapp-qr-modal" class="hidden fixed inset-0 z-50 bg-black/75 p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="whatsapp-qr-title">
+                <div class="bg-neutral-900 border border-neutral-700 rounded-2xl p-6 max-w-sm w-full text-center">
+                    <h3 id="whatsapp-qr-title" class="font-semibold text-white">Conecte seu WhatsApp</h3>
+                    <p class="text-xs text-neutral-400 mt-2">No WhatsApp, abra Aparelhos conectados e escaneie este QR Code.</p>
+                    <img id="whatsapp-qr-image" class="hidden mt-5 mx-auto w-56 h-56 bg-white rounded-xl" alt="QR Code para conectar o WhatsApp">
+                    <p id="whatsapp-qr-message" class="mt-5 text-xs text-neutral-300">Gerando QR Code…</p>
+                    <button id="whatsapp-qr-close" type="button" class="mt-5 text-xs text-neutral-400 hover:text-white">Fechar</button>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 1: MERCADO LIVRE (GERAÇÃO DE OFERTA E CONFIGURAÇÃO DE TAG) -->
+            <div id="sec-afiliado" class="section-panel space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold text-white tracking-tight">Dashboard de Operações</h2>
-                    <p class="text-neutral-400 text-sm mt-1">Acompanhe e gere ofertas em segundos com injeção automática de afiliado.</p>
+                    <h2 class="text-2xl font-bold text-white tracking-tight">Mercado Livre</h2>
+                    <p class="text-neutral-400 text-sm mt-1">Gere ofertas instantâneas e gerencie seu código de rastreio automático.</p>
                 </div>
 
-                <!-- Formulário Rápido de Oferta -->
+                <!-- Formulário Rápido de Oferta (Transferido para Mercado Livre) -->
                 <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4 shadow-xl">
                     <h3 class="text-sm font-semibold text-white flex items-center gap-2">
                         <span>⚡</span> Gerar Nova Oferta (Mercado Livre)
                     </h3>
-                    <form method="post" action="/offer" class="space-y-4">
+                    <form id="client-offer-form" class="space-y-4">
                         <input type='hidden' name='csrf' value='{{CSRF_TOKEN}}'>
                         <div>
                             <label class="block text-xs font-medium text-neutral-300 mb-1.5">Cole o link do produto (Curto `meli.la` ou Completo)</label>
@@ -196,39 +245,39 @@
                         </div>
                         <div class="flex items-center justify-between pt-2">
                             <span class="text-[11px] text-neutral-500">Sua tag de afiliado será injetada automaticamente.</span>
-                            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors cursor-pointer shadow-lg shadow-amber-400/10">
+                            <button id="client-offer-submit" type="submit" class="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors cursor-pointer shadow-lg shadow-amber-400/10 disabled:opacity-60 disabled:cursor-wait">
                                 Gerar Prévia da Oferta →
                             </button>
                         </div>
                     </form>
+                    <p id="client-offer-error" class="hidden text-xs text-red-400" role="alert"></p>
                 </div>
-            </div>
 
-            <!-- SEÇÃO 1: CONFIGURA AFILIADO -->
-            <div id="sec-afiliado" class="section-panel active space-y-6">
-                <div>
-                    <h2 class="text-2xl font-bold text-white tracking-tight">Configuração de Afiliado</h2>
-                    <p class="text-neutral-400 text-sm mt-1">Gerencie seu código de rastreio automático para os links processados.</p>
+                <!-- Oferta Gerada (editável, pronta para publicar) -->
+                <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                        <span>📝</span> Oferta Gerada
+                    </h3>
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-300 mb-1.5">Texto pronto para publicação (edite se desejar antes de enviar)</label>
+                        <textarea id="client-offer-text" rows="8" placeholder="Gere uma oferta acima para ver o resultado aqui." class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-amber-400 transition-colors resize-y"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button id="client-offer-copy" type="button" disabled class="bg-neutral-800 hover:bg-neutral-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            Copiar Oferta
+                        </button>
+                        <button id="client-offer-whatsapp" type="button" disabled class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                            Compartilhar no WhatsApp
+                        </button>
+                        <span id="client-offer-copied" class="hidden text-xs text-emerald-400 font-medium">Copiado!</span>
+                    </div>
                 </div>
-                <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-5 shadow-xl">
-                    <form method="post" action="/affiliate" class="space-y-4">
-                        <input type='hidden' name='csrf' value='{{CSRF_TOKEN}}'>
-                        <div>
-                            <label class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
-                                Código / ID de Afiliado Mercado Livre
-                            </label>
-                            <input type="text" name="affiliate_code" placeholder="Ex: vortex-256-f" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 font-mono focus:outline-none focus:border-amber-400 transition-colors">
-                            <p class="text-[11px] text-neutral-500 mt-2 leading-relaxed">
-                                Este código é gravado com segurança e inserido automaticamente pelo KOPI em todos os links processados.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-neutral-800 flex justify-end">
-                            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors cursor-pointer shadow-lg shadow-amber-400/10">
-                                Salvar Código de Afiliado
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                <section class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-xl" id="whatsapp-broadcast-card">
+                    <div class="flex items-center justify-between gap-4"><div><h3 class="text-sm font-semibold text-white">Disparar para Grupos do WhatsApp</h3><p id="whatsapp-connection-status" class="text-xs text-neutral-400 mt-1">Verificando conexão…</p></div><button id="whatsapp-connect" type="button" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-xl text-xs transition-colors">Conectar WhatsApp (QR Code)</button></div>
+                    <div id="whatsapp-groups-panel" class="hidden mt-5 border-t border-neutral-800 pt-4"><label class="flex items-center gap-2 text-xs font-medium text-neutral-300 mb-3 cursor-pointer"><input id="whatsapp-select-all" type="checkbox" class="accent-emerald-500"> Selecionar todos os grupos</label><div id="whatsapp-groups" class="max-h-52 overflow-y-auto space-y-2"></div><button id="whatsapp-broadcast" type="button" disabled class="mt-4 bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-neutral-950 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors">🚀 Disparar Oferta para 0 Grupos Selecionados</button><p id="whatsapp-progress" class="hidden mt-3 text-xs text-amber-300" aria-live="polite"></p></div>
+                </section>
             </div>
 
             <!-- SEÇÃO 2: CONFIGURA TELEGRAM -->
@@ -270,9 +319,9 @@
                             <span class="text-sm font-medium text-white block">Status da Instância</span>
                             <span class="text-xs text-emerald-400">● Conectado e pronto para uso</span>
                         </div>
-                        <button onclick="alert('Iniciando pareamento do QR Code...')" class="bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer">
-                            Reconectar QR Code
-                        </button>
+                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-medium px-4 py-2 rounded-xl">
+                            Sempre conectado
+                        </span>
                     </div>
                 </div>
             </div>
@@ -286,16 +335,11 @@
                 <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4 shadow-xl">
                     <div>
                         <label class="block text-xs font-medium text-neutral-300 mb-1.5">Nome Completo</label>
-                        <input type="text" value="Robson Flores" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 focus:outline-none focus:border-amber-400 transition-colors">
+                        <input type="text" value="{{USER_NAME}}" readonly class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 focus:outline-none focus:border-amber-400 transition-colors">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-neutral-300 mb-1.5">E-mail de Acesso</label>
-                        <input type="email" value="256.robson@gmail.com" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 focus:outline-none focus:border-amber-400 transition-colors">
-                    </div>
-                    <div class="pt-3 border-t border-neutral-800 flex justify-end">
-                        <button onclick="alert('Dados atualizados!')" class="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors cursor-pointer shadow-lg shadow-amber-400/10">
-                            Atualizar Meus Dados
-                        </button>
+                        <input type="email" value="{{USER_EMAIL}}" readonly class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 focus:outline-none focus:border-amber-400 transition-colors">
                     </div>
                 </div>
             </div>
@@ -312,11 +356,11 @@
                             <span class="text-xs text-neutral-400 block">Plano ativo</span>
                             <span class="text-lg font-bold text-white">KOPI Pro — Membro Fundador</span>
                         </div>
-                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-semibold">Ativo</span>
+                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-semibold">{{PAYMENT_STATUS}}</span>
                     </div>
                     <div class="text-sm text-neutral-300 space-y-2">
-                        <div><strong>Status de Pagamento:</strong> <span class="text-emerald-400 font-semibold">Ativo</span></div>
-                        <div><strong>Próxima renovação:</strong> 07/10/2026</div>
+                        <div><strong>Status de Pagamento:</strong> <span class="text-emerald-400 font-semibold">{{PAYMENT_STATUS}}</span></div>
+                        <div><strong>Validade do Acesso:</strong> {{ACCESS_VALID_UNTIL}}</div>
                         <div><strong>Garantia do Fundador:</strong> Acesso vitalício a novas integrações sem custo adicional.</div>
                     </div>
                 </div>
@@ -333,7 +377,7 @@
                     <!-- Q1 -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-sm space-y-2">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <span class="text-amber-400">Q.</span> O que é o KOPI e como ele ajuda na minha rotina?
+                            <span class="text-amber-400">1.</span> O que é o KOPI e como ele ajuda na minha rotina?
                         </h3>
                         <p class="text-xs text-neutral-400 leading-relaxed pl-5">
                             O KOPI é um SaaS desenvolvido para simplificar e acelerar a rotina de quem trabalha com divulgação de ofertas. Ele recebe os links de produtos, resolve redirecionamentos, valida a oferta, calcula históricos de preços e injeta automaticamente a sua tag de afiliado.
@@ -343,7 +387,7 @@
                     <!-- Q2 -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-sm space-y-2">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <span class="text-amber-400">Q.</span> Como funciona a injeção automática do código de afiliado?
+                            <span class="text-amber-400">2.</span> Como funciona a injeção automática do código de afiliado?
                         </h3>
                         <p class="text-xs text-neutral-400 leading-relaxed pl-5">
                             Você cadastra seu código de afiliado uma única vez na seção <strong>"Configura Afiliado"</strong>. Sempre que você colar um link na plataforma, o KOPI insere sua tag de rastreamento de forma limpa, garantindo sua comissão sem duplicar parâmetros.
@@ -353,7 +397,7 @@
                     <!-- Q3 -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-sm space-y-2">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <span class="text-amber-400">Q.</span> Quais marketplaces estão suportados no momento?
+                            <span class="text-amber-400">3.</span> Quais marketplaces estão suportados no momento?
                         </h3>
                         <p class="text-xs text-neutral-400 leading-relaxed pl-5">
                             Atualmente, o processamento de ofertas está 100% ativo para o <strong>Mercado Livre</strong>. As abas para Shopee, Amazon, Magalu e Shein já estão estruturadas e serão liberadas nas próximas atualizações.
@@ -363,7 +407,7 @@
                     <!-- Q4 -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-sm space-y-2">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <span class="text-amber-400">Q.</span> Terei algum custo extra quando as novas integrações forem lançadas?
+                            <span class="text-amber-400">4.</span> Terei algum custo extra quando as novas integrações forem lançadas?
                         </h3>
                         <p class="text-xs text-neutral-400 leading-relaxed pl-5">
                             Não! Como Membro Fundador do KOPI, você tem garantido o acesso a todas as novas integrações (Shopee, Amazon, Magalu, Shein, Agendamento de Postagens 🚀 e Recursos de IA) <strong>totalmente de presente, sem nenhum custo adicional</strong>.
@@ -373,7 +417,7 @@
                     <!-- Q5 -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-sm space-y-2">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <span class="text-amber-400">Q.</span> Como funciona o envio para Telegram e WhatsApp?
+                            <span class="text-amber-400">5.</span> Como funciona o envio para Telegram e WhatsApp?
                         </h3>
                         <p class="text-xs text-neutral-400 leading-relaxed pl-5">
                             Você pode configurar seu Bot Token e ID de canal no Telegram para disparo rápido, e utilizar a cópia formatada em 1-Click para encaminhamento nos seus grupos do WhatsApp.
@@ -383,7 +427,7 @@
                     <!-- Q6 -->
                     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-sm space-y-2">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <span class="text-amber-400">Q.</span> Como entro em contato com o suporte?
+                            <span class="text-amber-400">6.</span> Como entro em contato com o suporte?
                         </h3>
                         <p class="text-xs text-neutral-400 leading-relaxed pl-5">
                             Nosso suporte oficial atende diretamente pelo e-mail <a href="mailto:suporte.kopi@gmail.com" class="text-amber-400 underline font-medium">suporte.kopi@gmail.com</a>. Clique no botão de Suporte na barra lateral para nos enviar uma mensagem a qualquer momento.
@@ -415,6 +459,119 @@
                 activeBtn.className = "w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-400 text-neutral-950 font-medium transition-all cursor-pointer";
             }
         }
+
+        // Geração de oferta (Mercado Livre) com prévia editável
+        const clientOfferForm = document.getElementById('client-offer-form');
+        const clientOfferText = document.getElementById('client-offer-text');
+        const clientOfferCopyBtn = document.getElementById('client-offer-copy');
+        const clientOfferWhatsappBtn = document.getElementById('client-offer-whatsapp');
+        const clientOfferError = document.getElementById('client-offer-error');
+        const clientOfferCopiedTag = document.getElementById('client-offer-copied');
+
+        if (clientOfferForm) {
+            clientOfferForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const submitBtn = document.getElementById('client-offer-submit');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Gerando...';
+                clientOfferError.classList.add('hidden');
+
+                try {
+                    const formData = new FormData(clientOfferForm);
+                    const body = new URLSearchParams();
+                    for (const [key, value] of formData.entries()) body.append(key, value);
+
+                    const response = await fetch('/api/offer', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        credentials: 'same-origin',
+                        body,
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error || 'Não foi possível gerar a oferta.');
+
+                    clientOfferText.value = data.publication.text;
+                    clientOfferCopyBtn.disabled = false;
+                    clientOfferWhatsappBtn.disabled = false;
+                } catch (requestError) {
+                    clientOfferError.textContent = requestError.message;
+                    clientOfferError.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Gerar Prévia da Oferta →';
+                }
+            });
+        }
+
+        if (clientOfferCopyBtn) {
+            clientOfferCopyBtn.addEventListener('click', async () => {
+                await navigator.clipboard.writeText(clientOfferText.value);
+                clientOfferCopiedTag.classList.remove('hidden');
+                setTimeout(() => clientOfferCopiedTag.classList.add('hidden'), 2000);
+            });
+        }
+
+        if (clientOfferWhatsappBtn) {
+            clientOfferWhatsappBtn.addEventListener('click', () => {
+                const url = `https://wa.me/?text=${encodeURIComponent(clientOfferText.value)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+        }
+
+        const wa = {
+            status: document.getElementById('whatsapp-connection-status'), connect: document.getElementById('whatsapp-connect'),
+            panel: document.getElementById('whatsapp-groups-panel'), groups: document.getElementById('whatsapp-groups'),
+            all: document.getElementById('whatsapp-select-all'), send: document.getElementById('whatsapp-broadcast'),
+            progress: document.getElementById('whatsapp-progress'), modal: document.getElementById('whatsapp-qr-modal'),
+            qr: document.getElementById('whatsapp-qr-image'), qrMessage: document.getElementById('whatsapp-qr-message'),
+        };
+        const waCsrf = () => document.querySelector('#client-offer-form [name="csrf"]').value;
+        const waRequest = async (url, options = {}) => {
+            const response = await fetch(url, { credentials: 'same-origin', ...options });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Não foi possível concluir a operação.');
+            return data;
+        };
+        const selectedGroups = () => [...wa.groups.querySelectorAll('input:checked')].map(input => input.value);
+        const updateBroadcastButton = () => {
+            const count = selectedGroups().length;
+            wa.send.disabled = count === 0 || !clientOfferText.value.trim();
+            wa.send.textContent = `🚀 Disparar Oferta para ${count} Grupos Selecionados`;
+        };
+        const renderGroups = (groups) => {
+            wa.groups.replaceChildren(...groups.map(group => {
+                const label = document.createElement('label');
+                label.className = 'flex items-center gap-3 p-3 rounded-xl bg-neutral-950 text-xs text-neutral-200 cursor-pointer';
+                const input = document.createElement('input'); input.type = 'checkbox'; input.value = group.id; input.className = 'accent-emerald-500'; input.addEventListener('change', updateBroadcastButton);
+                label.append(input, document.createTextNode(`${group.name}${group.participants ? ` (${group.participants})` : ''}`)); return label;
+            }));
+        };
+        const loadGroups = async () => {
+            const data = await waRequest('/api/whatsapp/groups'); renderGroups(data.groups); wa.panel.classList.remove('hidden'); updateBroadcastButton();
+        };
+        const checkWhatsApp = async () => {
+            try {
+                const data = await waRequest('/api/whatsapp/instance/qr');
+                if (data.status === 'CONNECTED') { wa.status.textContent = '● WhatsApp conectado'; wa.status.className = 'text-xs text-emerald-400 mt-1'; wa.connect.classList.add('hidden'); await loadGroups(); return; }
+                wa.status.textContent = '● WhatsApp não conectado'; wa.status.className = 'text-xs text-neutral-400 mt-1'; wa.connect.classList.remove('hidden');
+            } catch (error) { wa.status.textContent = error.message; wa.connect.classList.remove('hidden'); }
+        };
+        wa.connect.addEventListener('click', async () => {
+            wa.modal.classList.remove('hidden'); wa.modal.classList.add('flex'); wa.qr.classList.add('hidden'); wa.qrMessage.textContent = 'Gerando QR Code…';
+            try {
+                const body = new URLSearchParams({ csrf: waCsrf() }); const data = await waRequest('/api/whatsapp/instance/create', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body });
+                if (data.qr_code_base64) { wa.qr.src = data.qr_code_base64.startsWith('data:') ? data.qr_code_base64 : `data:image/png;base64,${data.qr_code_base64}`; wa.qr.classList.remove('hidden'); wa.qrMessage.textContent = 'Aguardando leitura do QR Code…'; }
+            } catch (error) { wa.qrMessage.textContent = error.message; }
+        });
+        document.getElementById('whatsapp-qr-close').addEventListener('click', () => { wa.modal.classList.add('hidden'); wa.modal.classList.remove('flex'); checkWhatsApp(); });
+        wa.all.addEventListener('change', () => { wa.groups.querySelectorAll('input').forEach(input => input.checked = wa.all.checked); updateBroadcastButton(); });
+        wa.send.addEventListener('click', async () => {
+            wa.send.disabled = true; wa.progress.classList.remove('hidden'); wa.progress.textContent = 'Oferta adicionada à fila. O intervalo mínimo é de 20 segundos por grupo.';
+            try { await waRequest('/api/whatsapp/broadcast', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({ csrf: waCsrf(), group_ids: JSON.stringify(selectedGroups()), text: clientOfferText.value }) }); }
+            catch (error) { wa.progress.textContent = error.message; } finally { updateBroadcastButton(); }
+        });
+        clientOfferText.addEventListener('input', updateBroadcastButton);
+        checkWhatsApp();
     </script>
 </body>
 </html>

@@ -41,6 +41,12 @@ class PriceComparison:
 
 
 @dataclass(frozen=True)
+class PromotionMetrics:
+    discount_percentage: Optional[float]
+    savings_amount: Optional[float]
+
+
+@dataclass(frozen=True)
 class GeneratedPublication:
     text: str
     image_url: str

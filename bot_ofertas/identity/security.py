@@ -76,7 +76,14 @@ class AuthStore:
         ).fetchone()
         if not row or not verify_password(password, row[1], row[2]):
             return None
-        return row[0]
+        user_id = row[0]
+        profile = self.connection.execute(
+            "SELECT status, payment_status FROM user_profiles WHERE user_id = ?",
+            (user_id,),
+        ).fetchone()
+        if profile and (profile[0] != "ACTIVE" or profile[1] != "ACTIVE"):
+            return None
+        return user_id
 
     def create_session(self, user_id: int) -> tuple[str, str]:
         token = secrets.token_urlsafe(32)
@@ -120,6 +127,14 @@ class AuthStore:
             "INSERT INTO affiliate_secrets(user_id, code) VALUES (?, ?) "
             "ON CONFLICT(user_id) DO UPDATE SET code = excluded.code",
             (user_id, code.strip()),
+        )
+        self.connection.commit()
+
+    def update_password(self, user_id: int, new_password: str) -> None:
+        salt, digest = hash_password(new_password)
+        self.connection.execute(
+            "UPDATE users SET password_salt = ?, password_hash = ? WHERE id = ?",
+            (salt, digest, user_id),
         )
         self.connection.commit()
 

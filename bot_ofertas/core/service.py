@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from .contracts import AffiliateApplier, Extractor, OfferStorage, Publisher, Resolver
-from .models import GeneratedPublication, OfferStatus, PriceComparison, Product
+from .models import GeneratedPublication, OfferStatus, PriceComparison, Product, PromotionMetrics
 
 
 class OfferProcessingError(ValueError):
@@ -17,6 +17,7 @@ class ProcessedOffer:
     product: Product
     publication: GeneratedPublication
     price_comparison: PriceComparison
+    promotion_metrics: PromotionMetrics
 
 
 class OfferService:
@@ -52,6 +53,13 @@ class OfferService:
                                if previous and previous[0] > product.current_price else None),
             previous_captured_at=previous[1] if previous else None,
         )
+        original_price = product.original_price
+        promotion_metrics = PromotionMetrics(
+            discount_percentage=(round((original_price - product.current_price) / original_price * 100, 2)
+                                 if original_price and original_price > product.current_price else None),
+            savings_amount=(round(original_price - product.current_price, 2)
+                            if original_price and original_price > product.current_price else None),
+        )
         if not product.available:
             self.storage.record_status(product, user_id, OfferStatus.OUT_OF_STOCK.value)
             raise OfferProcessingError(OfferStatus.OUT_OF_STOCK, "O produto está sem estoque.")
@@ -60,4 +68,9 @@ class OfferService:
         captured_at = datetime.now(timezone.utc)
         saved = self.storage.save_product_capture(product, user_id, captured_at)
         publication = self.publisher.publish(product, comparison)
-        return ProcessedOffer(product=product, publication=publication, price_comparison=comparison)
+        return ProcessedOffer(
+            product=product,
+            publication=publication,
+            price_comparison=comparison,
+            promotion_metrics=promotion_metrics,
+        )

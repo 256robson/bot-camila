@@ -2,11 +2,13 @@ import io
 import json
 import unittest
 from http.cookies import SimpleCookie
+from pathlib import Path
 from urllib.parse import urlencode
 
 from bot_ofertas.core.models import GeneratedPublication, PriceComparison, Product
 from bot_ofertas.identity import AuthStore
 from bot_ofertas.web import WebApp
+from bot_ofertas.whatsapp import WhatsAppService
 
 
 class FakeOfferService:
@@ -18,6 +20,10 @@ class FakeOfferService:
         return type("Result", (), {
             "product": product,
             "price_comparison": PriceComparison(89.90, 34.41),
+            "promotion_metrics": type("PromotionMetrics", (), {
+                "discount_percentage": 34.41,
+                "savings_amount": 30.94,
+            })(),
             "publication": GeneratedPublication("Oferta pronta", product.image_url),
         })()
 
@@ -29,6 +35,23 @@ class FakeTelegramPublisher:
     def send(self, publication, user_id, chat_id, approved):
         self.calls.append((publication.text, user_id, chat_id, approved))
         return type("TelegramResult", (), {"status": "sent" if approved else "pending_approval"})()
+
+
+class FakeEvolutionClient:
+    def create_instance(self, instance_name):
+        return {"qrcode": {"base64": "QR"}}
+
+    def connection_state(self, instance_name):
+        return {"instance": {"state": "open"}}
+
+    def qr_code(self, instance_name):
+        return {"base64": "QR"}
+
+    def find_groups(self, instance_name):
+        return [{"remoteJid": "120363000@g.us", "subject": "Ofertas", "participants": [{}, {}]}]
+
+    def send_text(self, instance_name, group_jid, text):
+        return {"key": {"id": "msg-1"}}
 
 
 class ApiFlowTests(unittest.TestCase):
@@ -79,6 +102,8 @@ class ApiFlowTests(unittest.TestCase):
         self.assertEqual(status, "200 OK")
         self.assertEqual(payload["product"]["title"], "Produto de teste")
         self.assertEqual(payload["product"]["current_price"], 58.96)
+        self.assertEqual(payload["promotion"]["discount_percentage"], 34.41)
+        self.assertEqual(payload["promotion"]["savings_amount"], 30.94)
         self.assertIn("Oferta pronta", payload["publication"]["text"])
 
     def test_api_offer_requires_authentication(self):
@@ -119,6 +144,38 @@ class ApiFlowTests(unittest.TestCase):
         self.assertEqual(payload["telegram"]["status"], "sent")
         self.assertEqual(publisher.calls[0][2], "@canal")
         self.assertTrue(publisher.calls[0][3])
+
+    def test_admin_dashboard_client_form_submits_to_backend(self):
+        html = Path("tela Administrativo.html").read_text(encoding="utf-8")
+        self.assertIn("/api/admin/create-client", html)
+        self.assertIn("fetch('/api/admin/create-client'", html)
+        self.assertIn("window.refreshAdminClients", html)
+
+    def test_admin_dashboard_generates_offer_preview_via_api(self):
+        html = Path("tela Administrativo.html").read_text(encoding="utf-8")
+        self.assertIn('id="offer-generator-form"', html)
+        self.assertIn("fetch('/api/offer'", html)
+        self.assertIn('id="offer-preview"', html)
+        self.assertIn("renderOfferPreview(data)", html)
+
+    def test_whatsapp_groups_and_broadcast_are_scoped_to_authenticated_user(self):
+        self.app = WebApp(self.auth, offer_service=FakeOfferService(), whatsapp_service=WhatsAppService(self.auth.connection, FakeEvolutionClient()))
+        status, csrf_payload, _ = self.request("/api/auth/csrf")
+        status, session, _ = self.request("/api/login", "POST", {
+            "csrf": csrf_payload["csrf"], "email": "flores@example.com", "password": "senha-segura-123",
+        })
+        status, instance, _ = self.request("/api/whatsapp/instance/create", "POST", {"csrf": session["csrf"]})
+        self.assertEqual(status, "200 OK")
+        self.assertEqual(instance["status"], "CONNECTED")
+        status, groups, _ = self.request("/api/whatsapp/groups")
+        self.assertEqual(status, "200 OK")
+        self.assertEqual(groups["groups"][0]["id"], "120363000@g.us")
+        status, queued, _ = self.request("/api/whatsapp/broadcast", "POST", {
+            "csrf": session["csrf"], "group_ids": '["120363000@g.us"]', "text": "Oferta pronta",
+        })
+        self.assertEqual(status, "202 Accepted")
+        self.assertEqual(queued["queued_count"], 1)
+        self.assertEqual(queued["delay_seconds"], 20)
 
 
 if __name__ == "__main__":

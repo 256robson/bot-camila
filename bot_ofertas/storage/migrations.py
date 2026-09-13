@@ -1,7 +1,7 @@
 import sqlite3
 
 
-LATEST_SCHEMA_VERSION = 4
+LATEST_SCHEMA_VERSION = 7
 
 
 class MigrationError(RuntimeError):
@@ -129,6 +129,83 @@ def migrate(connection: sqlite3.Connection) -> int:
                 )
             """)
             connection.execute("PRAGMA user_version = 4")
+        if current_version < 5:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS platform_health (
+                    platform TEXT PRIMARY KEY,
+                    status TEXT NOT NULL CHECK (status IN ('ONLINE', 'OFFLINE')),
+                    last_checked_at TEXT NOT NULL,
+                    last_error TEXT
+                )
+            """)
+            connection.execute("PRAGMA user_version = 5")
+        if current_version < 6:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS technical_events (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    platform TEXT NOT NULL,
+                    event_type TEXT NOT NULL CHECK (event_type IN ('FAILURE', 'RECOVERY')),
+                    message TEXT NOT NULL,
+                    occurred_at TEXT NOT NULL
+                )
+            """)
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_technical_events_occurred ON technical_events(occurred_at DESC)")
+            connection.execute("PRAGMA user_version = 6")
+        if current_version < 7:
+            connection.executescript("""
+                CREATE TABLE whatsapp_instances (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+                    instance_name TEXT NOT NULL UNIQUE,
+                    status TEXT NOT NULL DEFAULT 'DISCONNECTED'
+                        CHECK (status IN ('CONNECTING', 'CONNECTED', 'DISCONNECTED', 'ERROR')),
+                    qr_code_base64 TEXT,
+                    last_error TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE whatsapp_groups (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    group_jid TEXT NOT NULL,
+                    subject TEXT NOT NULL,
+                    participant_count INTEGER,
+                    synced_at TEXT NOT NULL,
+                    UNIQUE(user_id, group_jid)
+                );
+                CREATE TABLE whatsapp_send_jobs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    instance_id INTEGER NOT NULL REFERENCES whatsapp_instances(id) ON DELETE CASCADE,
+                    group_jid TEXT NOT NULL,
+                    message_text TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'QUEUED'
+                        CHECK (status IN ('QUEUED', 'PROCESSING', 'SENT', 'FAILED')),
+                    scheduled_at TEXT NOT NULL,
+                    started_at TEXT,
+                    sent_at TEXT,
+                    provider_message_id TEXT,
+                    attempts INTEGER NOT NULL DEFAULT 0,
+                    last_error TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE INDEX idx_whatsapp_send_jobs_ready
+                    ON whatsapp_send_jobs(status, scheduled_at);
+                CREATE TABLE whatsapp_instance_locks (
+                    instance_id INTEGER PRIMARY KEY REFERENCES whatsapp_instances(id) ON DELETE CASCADE,
+                    next_send_at TEXT NOT NULL
+                );
+                CREATE TABLE whatsapp_audit_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    instance_id INTEGER REFERENCES whatsapp_instances(id) ON DELETE SET NULL,
+                    job_id INTEGER REFERENCES whatsapp_send_jobs(id) ON DELETE SET NULL,
+                    event_type TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+            """)
+            connection.execute("PRAGMA user_version = 7")
         connection.commit()
     except Exception as error:
         connection.rollback()

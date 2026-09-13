@@ -37,7 +37,7 @@ class _MetadataParser(HTMLParser):
 
 
 class MercadoLivreExtractor:
-    PRODUCT_ID = re.compile(r"(?:MLB[-_]|/p/)([A-Z0-9-]+)", re.IGNORECASE)
+    PRODUCT_ID = re.compile(r"(?:MLB[-_]?|/(?:p|up)/)([A-Z0-9]+)", re.IGNORECASE)
 
     def extract(self, url: str, html: str) -> Product:
         parser = _MetadataParser()
