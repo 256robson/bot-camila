@@ -11,6 +11,7 @@
 node_modules/
 node_modules
 .venv/
+.venv-1/
 venv/
 
 # Build & Logs (AIOX)

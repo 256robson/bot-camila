@@ -533,9 +533,38 @@ class WebApp:
     def _api_admin_technical_events(self, start_response, user_id):
         if not self._is_admin(user_id):
             return self._json_response(start_response, {"error": "Acesso não autorizado."}, "403 Forbidden")
-        rows = self.auth.connection.execute(
-            "SELECT platform, event_type, message, occurred_at FROM technical_events ORDER BY id DESC LIMIT 100"
-        ).fetchall()
+        
+        query = """
+            SELECT 
+                'Plataforma: ' || platform AS platform,
+                event_type,
+                message,
+                occurred_at
+            FROM technical_events
+            
+            UNION ALL
+            
+            SELECT 
+                'Sistema/Auditoria' AS platform,
+                action AS event_type,
+                result || ' | ' || metadata_json AS message,
+                occurred_at
+            FROM audit_events
+            
+            UNION ALL
+            
+            SELECT 
+                'Automação WhatsApp (User ' || user_id || ')' AS platform,
+                event_type,
+                payload_json AS message,
+                created_at AS occurred_at
+            FROM whatsapp_audit_logs
+            
+            ORDER BY occurred_at DESC
+            LIMIT 300
+        """
+        
+        rows = self.auth.connection.execute(query).fetchall()
         events = [
             {"platform": row[0], "event_type": row[1], "message": row[2], "occurred_at": row[3]}
             for row in rows

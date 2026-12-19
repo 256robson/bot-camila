@@ -1230,13 +1230,24 @@
           const values = [
             timestamp.date,
             timestamp.time,
-            event.platform === 'mercado_livre' ? 'Mercado Livre' : event.platform,
-            event.event_type === 'FAILURE' ? 'Falha' : 'Recuperado',
+            event.platform === 'mercado_livre' ? 'Plataforma: Mercado Livre' : event.platform,
+            event.event_type === 'FAILURE' ? 'Falha' : (event.event_type === 'RECOVERY' ? 'Recuperado' : event.event_type),
             event.message,
           ];
           values.forEach((value, index) => {
             const cell = document.createElement('td');
-            cell.className = `px-3 py-3 ${index === 3 ? (event.event_type === 'FAILURE' ? 'font-semibold text-red-400' : 'font-semibold text-emerald-400') : ''}`;
+            if (index === 3) {
+              const typeUpper = String(event.event_type).toUpperCase();
+              if (typeUpper.includes('FAIL') || typeUpper.includes('ERROR')) {
+                cell.className = 'px-3 py-3 font-semibold text-red-400';
+              } else if (typeUpper.includes('SUCCESS') || typeUpper === 'RECOVERY' || typeUpper === 'SENT') {
+                cell.className = 'px-3 py-3 font-semibold text-emerald-400';
+              } else {
+                cell.className = 'px-3 py-3 font-semibold text-blue-400';
+              }
+            } else {
+              cell.className = 'px-3 py-3';
+            }
             cell.textContent = value;
             row.append(cell);
           });
