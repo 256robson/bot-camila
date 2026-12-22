@@ -41,10 +41,10 @@ class WebApp:
                 {"authenticated": True, "user_id": user_id, "csrf": csrf},
                 extra_headers=[("Set-Cookie", self._cookie("csrf", csrf, httponly=False))],
             )
-            if path == "/api/logout" and method == "POST":
-                if cookies.get("session"):
-                    self.auth.revoke_session(cookies["session"])
-                return self._json_response(start_response, {"authenticated": False})
+        if path == "/api/logout" and method == "POST":
+            if cookies.get("session"):
+                self.auth.revoke_session(cookies["session"])
+            return self._json_response(start_response, {"authenticated": False})
         if path == "/api/admin/clients" and method == "GET":
             return self._api_admin_get_clients(environ, start_response, user_id, cookies)
         if path == "/api/admin/platform-health" and method == "GET":
@@ -227,13 +227,15 @@ class WebApp:
 
     def _api_whatsapp_broadcast(self, environ, start_response, user_id, cookies):
         form = self._form(environ)
-        if not user_id or not self.whatsapp_service or not self.auth.get_session_user(cookies.get("session", ""), form.get("csrf")):
+        if not user_id or not self.auth.get_session_user(cookies.get("session", ""), form.get("csrf")):
             return self._json_response(start_response, {"error": "Não autenticado ou CSRF inválido."}, "403 Forbidden")
         try:
             group_ids = json.loads(form.get("group_ids", "[]"))
             if not isinstance(group_ids, list) or not all(isinstance(group_id, str) for group_id in group_ids):
                 raise ValueError("Lista de grupos inválida.")
             return self._json_response(start_response, self._require_whatsapp().enqueue_broadcast(user_id, group_ids, form.get("text", "")), "202 Accepted")
+        except EvolutionApiError as error:
+            return self._json_response(start_response, {"error": str(error)}, "503 Service Unavailable")
         except (ValueError, ConnectionError) as error:
             return self._json_response(start_response, {"error": str(error)}, "409 Conflict")
 

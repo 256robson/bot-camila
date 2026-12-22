@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from dataclasses import dataclass
 from typing import Callable
+from urllib.parse import urlsplit
 
 from .contracts import AffiliateApplier, Extractor, OfferStorage, Publisher, Resolver
 from .models import GeneratedPublication, OfferStatus, PriceComparison, Product, PromotionMetrics
@@ -44,7 +45,14 @@ class OfferService:
             raise OfferProcessingError(OfferStatus.INVALID, "Status de pagamento inativo. Apenas usuários ativos podem gerar links.")
         final_url = self.resolver.resolve(input_url)
         product = self.extractor.extract(final_url, self.fetch_html(final_url))
-        affiliate_url = self.affiliate.apply(final_url)
+        # Links /social/ do Mercado Livre já carregam matt_word/matt_tool e um `ref` assinado;
+        # sobrescrever `ref` quebraria o deep-link da vitrine.
+        parsed_final = urlsplit(final_url)
+        parsed_input = urlsplit(input_url)
+        if parsed_final.path.startswith("/social/"):
+            affiliate_url = input_url if parsed_input.netloc.lower().endswith("meli.la") else final_url
+        else:
+            affiliate_url = self.affiliate.apply(final_url)
         product = Product(**{**product.__dict__, "affiliate_url": affiliate_url})
         previous = self.storage.latest_capture(product.product_id, user_id)
         comparison = PriceComparison(

@@ -78,11 +78,18 @@ class AuthStore:
             return None
         user_id = row[0]
         profile = self.connection.execute(
-            "SELECT status, payment_status FROM user_profiles WHERE user_id = ?",
+            "SELECT status, payment_status, access_valid_from, access_valid_until FROM user_profiles WHERE user_id = ?",
             (user_id,),
         ).fetchone()
-        if profile and (profile[0] != "ACTIVE" or profile[1] != "ACTIVE"):
-            return None
+        if profile:
+            status, payment_status, valid_from, valid_until = profile
+            today = datetime.now(timezone.utc).date().isoformat()
+            if status != "ACTIVE" or payment_status != "ACTIVE":
+                return None
+            if valid_from and today < valid_from:
+                return None
+            if valid_until and today >= valid_until:
+                return None
         return user_id
 
     def create_session(self, user_id: int) -> tuple[str, str]:

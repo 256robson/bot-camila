@@ -258,6 +258,27 @@
                     <h3 class="text-sm font-semibold text-white flex items-center gap-2">
                         <span>📝</span> Oferta Gerada
                     </h3>
+                    <div id="client-offer-product-card" class="hidden grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-4 rounded-xl bg-neutral-950 border border-neutral-800 p-4">
+                        <div class="space-y-2">
+                            <img id="client-offer-image" crossorigin="anonymous" class="w-full sm:w-40 aspect-square object-contain bg-white rounded-lg" alt="">
+                            <div class="flex flex-col gap-1.5">
+                                <button id="client-offer-copy-image" type="button" class="w-full bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Copiar Imagem</button>
+                                <a id="client-offer-download-image" download="kopi-oferta.webp" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">Abrir / Baixar Imagem</a>
+                            </div>
+                        </div>
+                        <div class="min-w-0 flex flex-col justify-center space-y-2">
+                            <p class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Mercado Livre</p>
+                            <h4 id="client-offer-title" class="text-base font-semibold text-white leading-snug"></h4>
+                            <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                                <span id="client-offer-current-price" class="text-2xl font-extrabold text-amber-400"></span>
+                                <span id="client-offer-original-price" class="text-xs text-neutral-400 line-through"></span>
+                                <span id="client-offer-discount" class="text-xs font-bold text-emerald-400"></span>
+                            </div>
+                            <p id="client-offer-savings" class="text-xs text-neutral-300"></p>
+                            <a id="client-offer-link" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full truncate text-xs text-sky-400 hover:text-sky-300 underline underline-offset-4"></a>
+                            <span id="client-offer-image-feedback" class="hidden text-xs text-emerald-400"></span>
+                        </div>
+                    </div>
                     <div>
                         <label class="block text-xs font-medium text-neutral-300 mb-1.5">Texto pronto para publicação (edite se desejar antes de enviar)</label>
                         <textarea id="client-offer-text" rows="8" placeholder="Gere uma oferta acima para ver o resultado aqui." class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-neutral-100 placeholder-neutral-600 focus:outline-none focus:border-amber-400 transition-colors resize-y"></textarea>
@@ -460,13 +481,49 @@
             }
         }
 
-        // Geração de oferta (Mercado Livre) com prévia editável
+        // Geração de oferta (Mercado Livre) com prévia editável + imagem
         const clientOfferForm = document.getElementById('client-offer-form');
         const clientOfferText = document.getElementById('client-offer-text');
         const clientOfferCopyBtn = document.getElementById('client-offer-copy');
         const clientOfferWhatsappBtn = document.getElementById('client-offer-whatsapp');
         const clientOfferError = document.getElementById('client-offer-error');
         const clientOfferCopiedTag = document.getElementById('client-offer-copied');
+        const clientOfferCard = document.getElementById('client-offer-product-card');
+        const clientOfferImage = document.getElementById('client-offer-image');
+        const clientOfferCopyImageBtn = document.getElementById('client-offer-copy-image');
+        const clientOfferDownloadImage = document.getElementById('client-offer-download-image');
+        const clientOfferImageFeedback = document.getElementById('client-offer-image-feedback');
+
+        const formatBrl = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0));
+
+        async function copyImageToClipboard(imgUrl, feedbackEl) {
+            const show = (msg, ok = true) => {
+                feedbackEl.textContent = msg;
+                feedbackEl.className = `text-xs ${ok ? 'text-emerald-400' : 'text-amber-300'}`;
+                feedbackEl.classList.remove('hidden');
+                setTimeout(() => feedbackEl.classList.add('hidden'), 3000);
+            };
+            try {
+                const resp = await fetch(imgUrl, { mode: 'cors' });
+                if (!resp.ok) throw new Error('Falha ao carregar imagem.');
+                const blob = await resp.blob();
+                const bitmap = await createImageBitmap(blob);
+                const canvas = document.createElement('canvas');
+                canvas.width = bitmap.width;
+                canvas.height = bitmap.height;
+                canvas.getContext('2d').drawImage(bitmap, 0, 0);
+                const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+                show('Imagem copiada! Cole direto no WhatsApp.');
+            } catch (_) {
+                try {
+                    await navigator.clipboard.writeText(imgUrl);
+                    show('Link da imagem copiado (navegador bloqueou cópia binária).', false);
+                } catch (__) {
+                    show('Use o botão Abrir / Baixar Imagem.', false);
+                }
+            }
+        }
 
         if (clientOfferForm) {
             clientOfferForm.addEventListener('submit', async (event) => {
@@ -490,7 +547,23 @@
                     const data = await response.json();
                     if (!response.ok) throw new Error(data.error || 'Não foi possível gerar a oferta.');
 
+                    const product = data.product || {};
+                    const promotion = data.promotion || {};
                     clientOfferText.value = data.publication.text;
+                    if (product.image_url) {
+                        clientOfferImage.src = product.image_url;
+                        clientOfferImage.alt = product.title || 'Produto';
+                        clientOfferDownloadImage.href = product.image_url;
+                    }
+                    document.getElementById('client-offer-title').textContent = product.title || '';
+                    document.getElementById('client-offer-current-price').textContent = product.current_price != null ? formatBrl(product.current_price) : '';
+                    document.getElementById('client-offer-original-price').textContent = product.original_price ? formatBrl(product.original_price) : '';
+                    document.getElementById('client-offer-discount').textContent = promotion.discount_percentage ? `${Number(promotion.discount_percentage).toLocaleString('pt-BR')}% OFF` : '';
+                    document.getElementById('client-offer-savings').textContent = promotion.savings_amount ? `Economia de ${formatBrl(promotion.savings_amount)}` : '';
+                    const linkEl = document.getElementById('client-offer-link');
+                    linkEl.href = product.affiliate_url || '#';
+                    linkEl.textContent = product.affiliate_url || '';
+                    clientOfferCard.classList.remove('hidden');
                     clientOfferCopyBtn.disabled = false;
                     clientOfferWhatsappBtn.disabled = false;
                 } catch (requestError) {
@@ -500,6 +573,12 @@
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Gerar Prévia da Oferta →';
                 }
+            });
+        }
+
+        if (clientOfferCopyImageBtn) {
+            clientOfferCopyImageBtn.addEventListener('click', () => {
+                if (clientOfferImage.src) copyImageToClipboard(clientOfferImage.src, clientOfferImageFeedback);
             });
         }
 
